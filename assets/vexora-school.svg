@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4eaff"/><stop offset=".48" stop-color="#a45aff"/><stop offset="1" stop-color="#4c13a8"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="14" y="14" width="484" height="484" rx="96" fill="#080610" stroke="#7b35db" stroke-width="8"/>
+<circle cx="256" cy="256" r="190" fill="none" stroke="#5823a0" stroke-width="9"/>
+<path d="M92 174L256 104L420 174L256 246Z" fill="#171021" stroke="url(#p)" stroke-width="13" stroke-linejoin="round" filter="url(#g)"/>
+<path d="M147 205V298Q256 380 365 298V205" fill="#100b1b" stroke="url(#p)" stroke-width="11" stroke-linejoin="round"/>
+<path d="M191 177L256 259L321 177" fill="none" stroke="url(#p)" stroke-width="24" stroke-linecap="square" stroke-linejoin="miter" filter="url(#g)"/>
+<path d="M420 174V290" stroke="#b77aff" stroke-width="8"/><circle cx="420" cy="307" r="13" fill="#b77aff" filter="url(#g)"/>
+</svg>
