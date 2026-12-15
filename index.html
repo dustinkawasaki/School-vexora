@@ -99,39 +99,113 @@ const VEXORA_ENGINE_CONFIG = Object.freeze({
 });
 const tutorChat=$('tutorChat');
 function tutorSay(text,kind){const n=document.createElement('div');n.className='tutor-msg '+(kind||'');n.textContent=text;tutorChat.appendChild(n);tutorChat.scrollTop=tutorChat.scrollHeight}
+// Vexora AI Engine v0.1 – vollständig lokal, ohne externe KI-Dienste.
+// Die Engine kombiniert eigene Regeln, eine kleine Wissensbasis,
+// Ähnlichkeitssuche und lokal gespeichertes Wissen, das Nutzer beibringen.
+const VEXORA_ENGINE_CONFIG = Object.freeze({
+ client: 'vexora-school', engine: 'vexora-ai-engine',
+ policyProfile: 'school-learning', transport: 'local'
+});
+const ENGINE_MEMORY_KEY = 'vexora-ai-engine-memory-v1';
+function loadEngineMemory(){
+ try { const v=JSON.parse(localStorage.getItem(ENGINE_MEMORY_KEY)||'{}'); return v&&typeof v==='object'?v:{}; }
+ catch { return {}; }
+}
+let engineMemory=loadEngineMemory();
+function saveEngineMemory(){try{localStorage.setItem(ENGINE_MEMORY_KEY,JSON.stringify(engineMemory));return true;}catch{return false;}}
+function engineTokens(value){
+ return String(value).toLocaleLowerCase('de-DE')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-z0-9äöüß ]/gi,' ').split(/\s+/)
+  .filter(w=>w.length>2&&!['und','oder','aber','wie','was','ist','sind','ein','eine','der','die','das','ich','du','mir','bitte','kann','kannst','erkläre','erklaere','erklären','erklaeren'].includes(w));
+}
+function engineSimilarity(a,b){
+ const A=new Set(engineTokens(a)), B=new Set(engineTokens(b));
+ if(!A.size||!B.size)return 0;
+ let n=0; for(const t of A)if(B.has(t))n++;
+ return n/(A.size+B.size-n);
+}
+const ENGINE_KNOWLEDGE = [
+ {subject:'Mathematik',terms:['bruch','brüche','zaehler','nenner','zähler','nenner','prozent','gleichung','variable','multiplikation','division','funktion','geometrie'],facts:[
+  {terms:['bruch','brüche','zaehler','nenner','zähler'],text:'Ein Bruch beschreibt Teile eines Ganzen. Die Zahl oben heißt Zähler: Sie sagt, wie viele Teile gemeint sind. Die Zahl unten heißt Nenner: Sie sagt, in wie viele gleich große Teile das Ganze geteilt wurde. Beispiel: Bei 3/4 sind drei von vier gleich großen Teilen gemeint.'},
+  {terms:['prozent'],text:'Prozent bedeutet „von hundert“. 25 Prozent sind also 25 von 100 Teilen. Ein Prozentwert lässt sich deshalb als Bruch mit dem Nenner 100 oder als Dezimalzahl schreiben.'},
+  {terms:['gleichung','variable'],text:'Eine Gleichung sagt, dass zwei Terme denselben Wert haben. Eine Variable ist ein Platzhalter für eine Zahl. Ziel beim Lösen ist, die Variable allein auf eine Seite zu bringen und dabei auf beiden Seiten dieselbe Rechenoperation auszuführen.'},
+  {terms:['multiplikation','division'],text:'Multiplikation ist wiederholte Addition gleicher Mengen. Division teilt eine Menge in gleich große Gruppen oder fragt, wie oft eine Zahl in eine andere passt.'},
+  {terms:['funktion'],text:'Eine Funktion ordnet jedem erlaubten Eingabewert genau einen Ausgabewert zu. Man kann sie sich wie eine Maschine vorstellen: Zahl hinein, nach einer festen Regel wird ein Ergebnis ausgegeben.'}
+ ]},
+ {subject:'Biologie',terms:['zelle','dna','fotosynthese','pflanze','tier','organ','vererbung','atmung'],facts:[
+  {terms:['zelle'],text:'Die Zelle ist die kleinste lebende Grundeinheit. Viele Zellen besitzen eine Zellmembran, die das Innere abgrenzt, und Zellplasma. Pflanzenzellen haben zusätzlich unter anderem eine Zellwand und meist Chloroplasten.'},
+  {terms:['fotosynthese'],text:'Bei der Fotosynthese nutzen Pflanzen Lichtenergie, um aus Wasser und Kohlenstoffdioxid energiereichen Zucker aufzubauen. Dabei wird Sauerstoff frei. So speichern Pflanzen einen Teil der Lichtenergie chemisch.'},
+  {terms:['dna','vererbung'],text:'DNA ist ein Molekül, das Erbinformation speichert. Bestimmte Abschnitte der DNA heißen Gene. Sie enthalten Bauanleitungen, die beeinflussen, welche Merkmale ein Lebewesen entwickeln kann.'},
+  {terms:['atmung'],text:'Bei der Zellatmung gewinnen Zellen nutzbare Energie aus energiereichen Stoffen wie Glucose. Häufig wird dafür Sauerstoff verwendet; dabei entstehen unter anderem Kohlenstoffdioxid und Wasser.'}
+ ]},
+ {subject:'Physik',terms:['kraft','energie','geschwindigkeit','strom','spannung','schwerkraft','beschleunigung'],facts:[
+  {terms:['kraft'],text:'Eine Kraft kann die Bewegung oder die Form eines Körpers verändern. In der Physik wird sie in Newton gemessen. Eine Kraft hat immer eine Stärke und eine Richtung.'},
+  {terms:['energie'],text:'Energie beschreibt die Möglichkeit, Veränderungen zu bewirken, zum Beispiel Bewegung oder Erwärmung. Energie kann übertragen und umgewandelt werden; sie wird nicht einfach aus dem Nichts erzeugt oder vernichtet.'},
+  {terms:['geschwindigkeit','beschleunigung'],text:'Geschwindigkeit beschreibt, welche Strecke in einer bestimmten Zeit zurückgelegt wird. Beschleunigung beschreibt, wie schnell sich die Geschwindigkeit verändert.'},
+  {terms:['strom','spannung'],text:'Elektrische Spannung beschreibt den Antrieb für elektrische Ladungen. Stromstärke beschreibt, wie viel elektrische Ladung pro Zeit durch einen Leiter fließt.'},
+  {terms:['schwerkraft'],text:'Gravitation ist die Anziehung zwischen Körpern mit Masse. Auf der Erde sorgt sie dafür, dass Gegenstände zum Boden beschleunigt werden.'}
+ ]},
+ {subject:'Chemie',terms:['atom','molekül','reaktion','element','periodensystem'],facts:[
+  {terms:['atom'],text:'Ein Atom besteht aus einem Kern mit Protonen und meist Neutronen sowie einer Elektronenhülle. Die Anzahl der Protonen bestimmt, zu welchem chemischen Element das Atom gehört.'},
+  {terms:['molekül'],text:'Ein Molekül besteht aus mindestens zwei Atomen, die chemisch miteinander verbunden sind. Wasser ist zum Beispiel ein Molekül aus zwei Wasserstoffatomen und einem Sauerstoffatom.'},
+  {terms:['reaktion'],text:'Bei einer chemischen Reaktion werden Atome neu angeordnet. Ausgangsstoffe werden zu neuen Stoffen. Die Atome selbst verschwinden dabei nicht.'},
+  {terms:['periodensystem','element'],text:'Das Periodensystem ordnet die chemischen Elemente nach ihrer Protonenzahl und ähnlichen Eigenschaften. Die waagerechten Reihen heißen Perioden, die Spalten Gruppen.'}
+ ]},
+ {subject:'Sprache',terms:['grammatik','satzbau','nomen','verb','adjektiv','komma','englisch'],facts:[
+  {terms:['nomen','verb','adjektiv'],text:'Nomen benennen Menschen, Dinge oder Begriffe. Verben drücken Tätigkeiten oder Zustände aus. Adjektive beschreiben Eigenschaften. Diese Wortarten helfen dabei, die Funktion eines Wortes im Satz zu erkennen.'},
+  {terms:['satzbau','grammatik'],text:'Ein Satz besteht aus Satzgliedern, die unterschiedliche Aufgaben haben. Im deutschen Hauptsatz steht das finite Verb normalerweise an zweiter Stelle. Um Satzglieder zu erkennen, kann man die Umstellprobe verwenden.'},
+  {terms:['komma'],text:'Kommas strukturieren Sätze und machen ihre Bedeutung leichter verständlich. Im Deutschen stehen sie zum Beispiel häufig zwischen Haupt- und Nebensatz sowie bei Aufzählungen.'}
+ ]},
+ {subject:'Geschichte',terms:['mittelalter','roemer','römer','revolution','weltkrieg','geschichte'],facts:[
+  {terms:['mittelalter'],text:'Das Mittelalter ist eine historische Epoche Europas zwischen Antike und Früher Neuzeit. Die genaue zeitliche Einteilung hängt vom Land und vom betrachteten Thema ab.'},
+  {terms:['roemer','römer'],text:'Das antike Rom entwickelte sich von einer Stadt zu einem großen Reich. Römische Verwaltung, Straßen, Recht und Sprache beeinflussten viele Regionen Europas nachhaltig.'},
+  {terms:['revolution'],text:'Eine Revolution ist ein grundlegender und meist schneller politischer oder gesellschaftlicher Umbruch. Um sie zu verstehen, untersucht man Ursachen, beteiligte Gruppen, Verlauf und Folgen.'}
+ ]}
+];
 function detectTutorSubject(q){
- const s=q.toLowerCase();
- if(/\\b(mathe|mathematik|gleichung|bruch|prozent|geometrie|rechnen|addieren|subtrahieren|multiplizieren|dividieren|parabel|funktion)\\b/.test(s))return 'math';
- if(/\\b(medizin|gesundheit|körper|puls|fieber|blutdruck|symptom|organ|herz|lungen)\\b/.test(s))return 'medical';
- if(/\\b(biologie|bio|dna|zelle|pflanze|tier|fotosynthese|vererbung)\\b/.test(s))return 'biology';
- if(/\\b(physik|kraft|energie|strom|geschwindigkeit|beschleunigung|schwerkraft)\\b/.test(s))return 'physics';
- if(/\\b(chemie|atom|molekül|reaktion|periodensystem|element)\\b/.test(s))return 'chemistry';
- if(/\\b(deutsch|englisch|grammatik|satzbau|vokabel|aufsatz|gedicht|komma)\\b/.test(s))return 'language';
- if(/\\b(geschichte|mittelalter|römer|historisch|weltkrieg|revolution)\\b/.test(s))return 'history';
- return 'general';
+ const s=engineTokens(q).join(' ');
+ let best={score:0,subject:'Allgemein'};
+ for(const area of ENGINE_KNOWLEDGE){
+  const score=area.terms.reduce((n,t)=>n+(s.includes(t.toLocaleLowerCase('de-DE'))?1:0),0);
+  if(score>best.score)best={score,subject:area.subject};
+ }
+ return best.subject;
+}
+function findEngineKnowledge(q){
+ let best=null,score=0;
+ for(const area of ENGINE_KNOWLEDGE)for(const fact of area.facts){
+  const candidate=Math.max(...fact.terms.map(t=>engineSimilarity(q,t)));
+  if(candidate>score){score=candidate;best={subject:area.subject,terms:fact.terms,text:fact.text,score};}
+ }
+ for(const [term,entry] of Object.entries(engineMemory)){
+  const candidate=Math.max(engineSimilarity(q,term),...(entry.aliases||[]).map(a=>engineSimilarity(q,a)));
+  if(candidate>score){score=candidate;best={subject:entry.subject||'Von dir gelernt',terms:[term],text:entry.explanation,score,learned:true};}
+ }
+ return score>=0.18?best:null;
+}
+function teachVexora(input){
+ const match=input.match(/^(?:lerne|merke dir|speichere)\s*:\s*([^=]{2,60})\s*=\s*(.{8,500})$/i);
+ if(!match)return null;
+ const term=match[1].trim(), explanation=match[2].trim();
+ engineMemory[term]={explanation,subject:'Von dir gelernt',aliases:engineTokens(term)};
+ if(!saveEngineMemory())return 'Ich konnte das neue Wissen leider nicht speichern. Prüfe bitte den Speicherplatz deines Browsers.';
+ return 'Gelernt! Ich habe „'+term+'“ in meinem lokalen Wissensspeicher abgelegt. Wenn du mich später danach fragst, kann ich diese Erklärung wiederverwenden. Du kannst mir Wissen so beibringen: Lerne: Begriff = deine Erklärung.';
 }
 function tutorHelp(q){
- if(VEXORA_ENGINE_CONFIG.policyProfile !== 'school-learning')return 'Das aktive KI-Profil ist für Vexora School nicht korrekt eingerichtet.';
- const k=detectTutorSubject(q);
- const intros={
- math:'Mathematik',medical:'Medizin & Gesundheit',biology:'Biologie',physics:'Physik',chemistry:'Chemie',language:'Sprache',history:'Geschichte',general:'Dein Thema'
- };
- const explanations={
- math:'In Mathe geht es darum, Beziehungen zwischen Zahlen und Größen zu erkennen. Bei einer Aufgabe trennen wir zuerst die bekannten Angaben von dem, was gesucht ist. Danach wählen wir eine passende Regel und prüfen, ob dein eigener Rechenweg sinnvoll ist. Ich verrate dir nicht einfach das Ergebnis.',
- medical:'Medizin beschäftigt sich damit, wie der menschliche Körper aufgebaut ist und funktioniert. Ich kann dir allgemeine Fachbegriffe und biologische Abläufe erklären. Das ist keine Diagnose und ersetzt keine medizinische Beratung. Bei eigenen Beschwerden sprich bitte mit einer erwachsenen Vertrauensperson und medizinischem Fachpersonal.',
- biology:'Biologie untersucht Lebewesen. Um einen biologischen Vorgang zu verstehen, schauen wir auf die beteiligten Strukturen, ihre Aufgaben und wie sie zusammenwirken. Danach verbinden wir Ursache und Wirkung – so wird aus einzelnen Begriffen ein verständlicher Ablauf.',
- physics:'Physik beschreibt, wie die Welt funktioniert: zum Beispiel Bewegung, Kräfte, Energie und Elektrizität. Wir klären zuerst die beteiligten Größen und Einheiten. Anschließend betrachten wir, wie sie sich gegenseitig beeinflussen und was das in einem konkreten Beispiel bedeutet.',
- chemistry:'Chemie untersucht Stoffe, ihre Eigenschaften und ihre Veränderungen. Atome bilden Moleküle und bei einer chemischen Reaktion werden Atome neu angeordnet. Wir können die Teilchenebene mit dem verbinden, was man im Versuch beobachten kann.',
- language:'Bei Sprache schauen wir auf Bedeutung, Satzbau und Regeln. Eine gute Methode ist, einen Satz in seine Bestandteile zu zerlegen und zu prüfen, welche Funktion jedes Wort hat. Ich kann eine Regel erklären und mit einem neuen Beispiel üben.',
- history:'Geschichte erklärt, wie Gesellschaften und Ereignisse sich entwickeln. Wir unterscheiden dabei Ursachen, Auslöser, Verlauf und Folgen. So verstehen wir nicht nur, was passiert ist, sondern auch, warum es dazu kam.',
- general:'Ich kann dein Fach aus einer normalen Nachricht nicht immer sicher erkennen. Erzähl mir einfach den Begriff oder beschreibe, was du verstehen willst. Ich ordne das Thema ein und erkläre es in verständlichen Schritten.'
- };
- return intros[k]+': '+explanations[k]+'\n\nLass uns bei deiner konkreten Frage anfangen: Welcher Teil davon ist für dich gerade am unklarsten?';
+ const taught=teachVexora(q);if(taught)return taught;
+ const fact=findEngineKnowledge(q);
+ if(fact){
+  const intro=fact.learned?'Das hast du mir beigebracht.':fact.subject+':';
+  return intro+' '+fact.text+'\n\nLass uns prüfen, ob es verständlich ist: Kannst du den Gedanken mit deinen eigenen Worten erklären? Ich kann dir danach Rückmeldung geben.';
+ }
+ const subject=detectTutorSubject(q);
+ if(subject!=='Allgemein')return 'Ich ordne deine Frage dem Fach '+subject+' zu. In meiner lokalen Wissensbasis finde ich dazu noch keinen passenden Eintrag. Du kannst mir Wissen beibringen, indem du schreibst:\n\nLerne: Begriff = Erklärung in deinen eigenen Worten\n\nDann speichere ich es auf diesem Gerät und kann es später wiederverwenden.';
+ return 'Ich kann deine Frage noch nicht sicher einordnen. Meine Engine arbeitet lokal mit eigenen Regeln und einer Wissensbasis, die wir erweitern können. Erkläre mir einen Begriff mit „Lerne: Begriff = Erklärung“, dann speichere ich dein Wissen und kann es später wiederverwenden. Für ganz neue Themen brauche ich zunächst solche Wissenseinträge oder neue programmierte Regeln.';
 }
 async function runVexoraEngine(input){
- // Noch lokaler Prototyp: die Erklärungen sind thematische Vorlagen,
- // kein verbundenes Sprachmodell und kein frei denkendes KI-System.
- return tutorHelp(input.question);
+ if(VEXORA_ENGINE_CONFIG.policyProfile==='school-learning')return tutorHelp(input.question);
+ return 'Das allgemeine Profil ist noch nicht eingerichtet.';
 }
 $('tutorForm').addEventListener('submit',async e=>{
  e.preventDefault();
