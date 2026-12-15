@@ -21,7 +21,7 @@ main{width:min(1120px,100%);margin:auto;padding:25px 20px calc(110px + var(--saf
 .panel{border:1px solid #39264f;border-radius:20px;background:linear-gradient(145deg,#171022,#0e0a15);padding:19px;margin:12px 0}.panel h2,.panel h3{margin:0 0 8px}.muted{color:var(--muted)}.field{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #49335f;background:#090711;color:white}.field::placeholder{color:#88789d}textarea.field{resize:vertical;min-height:95px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-stack{display:grid;gap:10px}.list{display:grid;gap:10px;margin-top:14px}.entry{padding:15px;border:1px solid #38264c;border-radius:15px;background:#120d1b}.entry strong{display:block}.entry small{color:#a995bd}.entry p{margin:8px 0;color:#d7cbe4;white-space:pre-wrap;overflow-wrap:anywhere}.entry-actions{display:flex;justify-content:flex-end;margin-top:8px}.empty{padding:24px;text-align:center;border:1px dashed #4b3562;border-radius:16px;color:#a995bd}
 .page-title{font-size:27px;margin:4px 0 5px}.page-intro{color:#b9a9cc;margin:0 0 18px}.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
 .bottom-nav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:max(10px,var(--safe));width:min(690px,calc(100% - 22px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;border:1px solid #563477;border-radius:23px;background:#0d0918ed;backdrop-filter:blur(20px);box-shadow:0 12px 45px #000b,0 0 24px #6d20aa22}.nav-btn{background:transparent;border:0;border-radius:15px;color:#a99ab9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:8px 3px;font-size:11px}.nav-btn .nav-glyph{font-size:21px;line-height:1.1}.nav-btn.active{color:#d8aaff;background:linear-gradient(180deg,#32164f,#1a1029);box-shadow:inset 0 -2px #b15aff,0 0 15px #8d31dd22}.nav-btn.active .nav-glyph{filter:drop-shadow(0 0 7px #b45aff)}
-.ai-screen{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 35%,#2b1048,#090610 65%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.ai-screen.open{display:flex}.ai-top{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #ffffff18;background:#0b0714b8}.ai-brand{display:flex;align-items:center;gap:10px;font-weight:800}.ai-brand img{width:38px;height:38px;object-fit:contain}.ai-body{width:min(760px,100%);margin:auto;flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:18px;overflow:auto;text-align:left}.ai-welcome{text-align:center}.ai-welcome img{width:105px;filter:drop-shadow(0 0 22px #a855f777)}.ai-welcome h1{font-size:25px;margin:6px}.tutor-chat{display:flex;flex-direction:column;gap:10px;flex:1;padding:12px 0;min-height:100px}.tutor-msg{max-width:92%;padding:12px 14px;border:1px solid #51346b;border-radius:15px;background:#171023;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.tutor-msg.user{align-self:flex-end;background:#32164c}.tutor-compose{display:grid;gap:9px;padding:12px;border:1px solid #563477;border-radius:16px;background:#100b19}.tutor-compose textarea{min-height:75px}.tutor-note{font-size:11px;color:#bba8ce}.ai-body>img{width:min(210px,52vw);filter:drop-shadow(0 0 26px #a855f777);margin-bottom:16px}.ai-body h1{font-size:30px;margin:0 0 8px}.ai-body p{color:#c8b6dc;line-height:1.55}.coming{padding:14px 17px;border:1px solid #673c8d;background:#1b102a;border-radius:14px;color:#e6d5f7;margin:15px 0;max-width:480px}.ai-bottom{width:min(680px,100%);padding:14px 18px 22px;margin:auto}.ai-status{display:flex;justify-content:center;gap:16px;color:#bba8ce;font-size:12px;margin-top:14px}.dot{display:inline-block;width:8px;height:8px;background:#9c4cff;border-radius:50%;margin-right:5px}
+.ai-screen{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 35%,#2b1048,#090610 65%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.ai-screen.open{display:flex}.ai-top{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #ffffff18;background:#0b0714b8}.ai-brand{display:flex;align-items:center;gap:10px;font-weight:800}.ai-brand img{width:38px;height:38px;object-fit:contain}.ai-body{width:min(760px,100%);margin:auto;flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:14px 18px 12px;overflow:hidden;text-align:left}.ai-conversation{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 2px 14px;display:flex;flex-direction:column}.ai-welcome{flex:0 0 auto}.ai-welcome{text-align:center}.ai-welcome img{width:105px;filter:drop-shadow(0 0 22px #a855f777)}.ai-welcome h1{font-size:25px;margin:6px}.tutor-chat{display:flex;flex-direction:column;gap:10px;padding:12px 0;min-height:100px}.tutor-msg{max-width:92%;padding:12px 14px;border:1px solid #51346b;border-radius:15px;background:#171023;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.tutor-msg.user{align-self:flex-end;background:#32164c}.tutor-compose{display:grid;gap:9px;padding:12px;border:1px solid #563477;border-radius:16px;background:#100b19;flex:0 0 auto;box-shadow:0 -8px 24px #08051099}.tutor-compose textarea{min-height:58px;max-height:120px}.tutor-thinking{align-self:flex-start;color:#d9b8ff;border-color:#7844a0;background:#211333}.thinking-dots{display:inline-flex;gap:4px;margin-left:5px}.thinking-dots i{width:5px;height:5px;border-radius:50%;background:#c084fc;animation:thinkPulse 1s infinite ease-in-out}.thinking-dots i:nth-child(2){animation-delay:.15s}.thinking-dots i:nth-child(3){animation-delay:.3s}@keyframes thinkPulse{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}.tutor-compose textarea{min-height:75px}.tutor-note{font-size:11px;color:#bba8ce}.ai-body>img{width:min(210px,52vw);filter:drop-shadow(0 0 26px #a855f777);margin-bottom:16px}.ai-body h1{font-size:30px;margin:0 0 8px}.ai-body p{color:#c8b6dc;line-height:1.55}.coming{padding:14px 17px;border:1px solid #673c8d;background:#1b102a;border-radius:14px;color:#e6d5f7;margin:15px 0;max-width:480px}.ai-bottom{width:min(680px,100%);padding:14px 18px 22px;margin:auto}.ai-status{display:flex;justify-content:center;gap:16px;color:#bba8ce;font-size:12px;margin-top:14px}.dot{display:inline-block;width:8px;height:8px;background:#9c4cff;border-radius:50%;margin-right:5px}
 .modal{position:fixed;inset:0;background:#000b;z-index:60;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(430px,100%);border:1px solid #653b87;background:#140d20;border-radius:20px;padding:20px;box-shadow:0 20px 70px #000}.modal-card h2{margin-top:0}.toast{position:fixed;z-index:80;bottom:105px;left:50%;transform:translateX(-50%);background:#241434;border:1px solid #8953b3;color:white;padding:11px 16px;border-radius:12px;display:none;max-width:90%;text-align:center}.toast.show{display:block}
 @media(max-width:720px){.topbar{height:66px;padding:0 15px}.brand img{width:42px;height:42px}.brand strong{font-size:16px}.brand small{font-size:9px}.top-actions .desktop-only{display:none}main{padding:17px 14px calc(105px + var(--safe))}.hero{padding:23px 19px;border-radius:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:100px;padding:13px;gap:10px}.tile .glyph{width:43px;height:43px;flex-basis:43px;font-size:22px}.tile strong{font-size:14px}.tile small{font-size:11px}.ai-promo{grid-template-columns:105px 1fr;gap:13px;padding:15px}.ai-promo img{max-width:105px}.ai-copy h2{font-size:21px}.ai-copy p{font-size:12px}.form-grid{grid-template-columns:1fr}.section-label{margin-top:20px}}
 @media(max-width:390px){.grid{grid-template-columns:1fr}.tile{min-height:83px}.ai-promo{grid-template-columns:82px 1fr}.ai-promo img{max-width:82px}.nav-btn{font-size:10px}.nav-btn .nav-glyph{font-size:19px}}
@@ -65,12 +65,11 @@ main{width:min(1120px,100%);margin:auto;padding:25px 20px calc(110px + var(--saf
 <div class="ai-screen" id="aiScreen" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
  <div class="ai-top"><div class="ai-brand"><img src="./assets/vexora-ai-engine.svg" alt=""><span id="aiTitle">Vexora AI</span></div><button class="round" id="closeAi" aria-label="KI schließen">×</button></div>
  <div class="ai-body">
- <div class="ai-welcome"><img src="./assets/vexora-ai-engine.svg" alt="Vexora AI Engine"><div class="eyebrow">VEXORA SCHOOL · LERNMODUS</div><h1>Ich helfe dir, es selbst zu verstehen.</h1><p class="muted">Schulischer Lernmodus der Vexora AI Engine – mit den Lernregeln von Vexora School.</p><p class="muted">Keine fertigen Hausaufgaben · Schritt für Schritt · Du denkst selbst mit</p></div>
- <div class="tutor-chat" id="tutorChat" aria-live="polite"><div class="tutor-msg">Hallo! Wähle ein Fach, beschreibe deine Frage und sag mir, was du schon verstanden hast. Ich gebe dir einen Lernhinweis – die Lösung erarbeitest du selbst.</div></div>
+ <div class="ai-conversation" id="aiConversation"><div class="ai-welcome"><img src="./assets/vexora-ai-engine.svg" alt="Vexora AI Engine"><div class="eyebrow">VEXORA SCHOOL · LERNMODUS</div><h1>Ich helfe dir, es selbst zu verstehen.</h1><p class="muted">Schulischer Lernmodus der Vexora AI Engine – mit den Lernregeln von Vexora School.</p><p class="muted">Keine fertigen Hausaufgaben · Schritt für Schritt · Du denkst selbst mit</p></div>
+ <div class="tutor-chat" id="tutorChat" aria-live="polite"><div class="tutor-msg">Hi! Schreib einfach ganz normal, was du wissen möchtest. Ich erkenne das Fach automatisch und erkläre es Schritt für Schritt.</div></div></div>
  <form id="tutorForm" class="tutor-compose">
- <select class="field" id="tutorSubject"><option value="auto">Fach erkennen</option><option value="math">Mathematik</option><option value="medical">Medizin & Gesundheit</option><option value="biology">Biologie</option><option value="physics">Physik</option><option value="chemistry">Chemie</option><option value="language">Deutsch / Englisch</option><option value="history">Geschichte</option><option value="other">Anderes Thema</option></select>
- <textarea class="field" id="tutorQuestion" maxlength="700" placeholder="Was möchtest du verstehen?" required></textarea>
- <button class="btn" type="submit">Lernhinweis holen →</button><div class="tutor-note">Schul-Profil aktiv · Lokal getestet · Keine Serververbindung</div></form></div>
+ <textarea class="field" id="tutorQuestion" maxlength="700" placeholder="Schreib deine Frage …" required></textarea>
+ <button class="btn" type="submit">Lernhinweis holen →</button><div class="tutor-note">Enter zum Senden · Fach wird automatisch erkannt · Schul-Profil aktiv</div></form></div>
  <div class="ai-bottom"><div class="ai-status"><span><i class="dot"></i>Vexora School-Profil</span><span>Engine lokal · keine Cloud</span></div></div>
 </div>
 <div class="modal" id="profileModal"><div class="modal-card"><div class="page-head"><h2>Profil</h2><button class="round" id="closeProfile">×</button></div><p class="muted">Dies ist eine lokale Vorschau ohne angemeldetes Schulkonto.</p><button class="btn secondary" id="profileToSettings">Einstellungen öffnen</button></div></div>
@@ -100,30 +99,39 @@ const VEXORA_ENGINE_CONFIG = Object.freeze({
 });
 const tutorChat=$('tutorChat');
 function tutorSay(text,kind){const n=document.createElement('div');n.className='tutor-msg '+(kind||'');n.textContent=text;tutorChat.appendChild(n);tutorChat.scrollTop=tutorChat.scrollHeight}
-function tutorHelp(q,choice){
- // School-only policy: Lernhinweise statt fertiger Aufgabenlösungen.
- if(VEXORA_ENGINE_CONFIG.policyProfile !== 'school-learning'){
-  return 'Das aktive KI-Profil ist für Vexora School nicht korrekt eingerichtet.';
- }
- const s=q.toLowerCase();let k=choice;
- if(k==='auto'){if(/mathe|gleichung|bruch|prozent|geometr|rechnung/.test(s))k='math';else if(/medizin|gesundheit|körper|puls|fieber|blutdruck|symptom|organ/.test(s))k='medical';else if(/bio|dna|zelle|pflanze|tier|fotosynthese/.test(s))k='biology';else if(/physik|kraft|energie|strom|geschwindigkeit/.test(s))k='physics';else if(/chemie|atom|molekül|reaktion/.test(s))k='chemistry';else if(/deutsch|englisch|grammatik|satzbau|vokabel/.test(s))k='language';else if(/geschichte|mittelalter|röm|histor/.test(s))k='history';else k='other'}
- if(k==='medical')return 'Medizin-Grundlagen: Ich kann Fachbegriffe und allgemeine Körpervorgänge erklären, aber keine Diagnose stellen und keine Behandlung festlegen. Bei persönlichen Beschwerden wende dich bitte an eine erwachsene Vertrauensperson und medizinisches Fachpersonal.\n\nWas möchtest du verstehen: ein Organ, einen Körpervorgang oder einen Begriff?';
- if(k==='math')return 'Mathe-Coaching: Ich gebe dir nicht das Ergebnis. Zuerst sortieren wir die Aufgabe: Welche Angaben hast du? Was wird gesucht? Welche Regel könnte passen (z. B. Brüche, Prozentrechnung oder Gleichungen)? Schreib deinen ersten eigenen Schritt auf – ich gebe dir dann einen Hinweis.';
- if(k==='biology')return 'Biologie: Beschreibe zuerst den Vorgang oder das Lebewesen. Welche Teile sind beteiligt und welche Aufgabe hat jeder Teil? Versuch den Zusammenhang in eigenen Worten zu erklären. Welcher Begriff ist noch unklar?';
- if(k==='physics')return 'Physik: Finde zuerst heraus, welche Größen eine Rolle spielen (z. B. Zeit, Strecke, Masse oder Kraft) und welche Einheiten dazugehören. Was ist gegeben und was möchtest du verstehen? Wir gehen den Zusammenhang gemeinsam durch.';
- if(k==='chemistry')return 'Chemie: Wir schauen, welche Stoffe beteiligt sind und was sich verändert. Bei chemischen Reaktionen werden Atome neu angeordnet. Geht es um Atome, Moleküle, Stoffeigenschaften oder Reaktionen?';
- if(k==='language')return 'Sprachen: Wir können eine Grammatikregel oder Wortbedeutung klären und danach übst du mit einem eigenen Beispiel. Ich schreibe keine komplette Hausaufgabe für dich. Welche Regel oder Stelle ist unklar?';
- if(k==='history')return 'Geschichte: Wir betrachten Ausgangslage, Ursachen, wichtige Ereignisse und Folgen. Welches Ereignis oder welche Epoche meinst du? Was weißt du bereits darüber?';
- return 'Lass uns das Thema in kleine Teile zerlegen. Ich kann Begriffe erklären, Beispiele zum Verständnis geben und dir Fragen stellen. Ich erstelle keine fertigen Abgaben und löse keine Aufgaben für dich. Zu welchem Fach gehört deine Frage und was daran ist unklar?';
+function detectTutorSubject(q){
+ const s=q.toLowerCase();
+ if(/\\b(mathe|mathematik|gleichung|bruch|prozent|geometrie|rechnen|addieren|subtrahieren|multiplizieren|dividieren|parabel|funktion)\\b/.test(s))return 'math';
+ if(/\\b(medizin|gesundheit|körper|puls|fieber|blutdruck|symptom|organ|herz|lungen)\\b/.test(s))return 'medical';
+ if(/\\b(biologie|bio|dna|zelle|pflanze|tier|fotosynthese|vererbung)\\b/.test(s))return 'biology';
+ if(/\\b(physik|kraft|energie|strom|geschwindigkeit|beschleunigung|schwerkraft)\\b/.test(s))return 'physics';
+ if(/\\b(chemie|atom|molekül|reaktion|periodensystem|element)\\b/.test(s))return 'chemistry';
+ if(/\\b(deutsch|englisch|grammatik|satzbau|vokabel|aufsatz|gedicht|komma)\\b/.test(s))return 'language';
+ if(/\\b(geschichte|mittelalter|römer|historisch|weltkrieg|revolution)\\b/.test(s))return 'history';
+ return 'general';
+}
+function tutorHelp(q){
+ if(VEXORA_ENGINE_CONFIG.policyProfile !== 'school-learning')return 'Das aktive KI-Profil ist für Vexora School nicht korrekt eingerichtet.';
+ const k=detectTutorSubject(q);
+ const intros={
+ math:'Mathematik',medical:'Medizin & Gesundheit',biology:'Biologie',physics:'Physik',chemistry:'Chemie',language:'Sprache',history:'Geschichte',general:'Dein Thema'
+ };
+ const explanations={
+ math:'In Mathe geht es darum, Beziehungen zwischen Zahlen und Größen zu erkennen. Bei einer Aufgabe trennen wir zuerst die bekannten Angaben von dem, was gesucht ist. Danach wählen wir eine passende Regel und prüfen, ob dein eigener Rechenweg sinnvoll ist. Ich verrate dir nicht einfach das Ergebnis.',
+ medical:'Medizin beschäftigt sich damit, wie der menschliche Körper aufgebaut ist und funktioniert. Ich kann dir allgemeine Fachbegriffe und biologische Abläufe erklären. Das ist keine Diagnose und ersetzt keine medizinische Beratung. Bei eigenen Beschwerden sprich bitte mit einer erwachsenen Vertrauensperson und medizinischem Fachpersonal.',
+ biology:'Biologie untersucht Lebewesen. Um einen biologischen Vorgang zu verstehen, schauen wir auf die beteiligten Strukturen, ihre Aufgaben und wie sie zusammenwirken. Danach verbinden wir Ursache und Wirkung – so wird aus einzelnen Begriffen ein verständlicher Ablauf.',
+ physics:'Physik beschreibt, wie die Welt funktioniert: zum Beispiel Bewegung, Kräfte, Energie und Elektrizität. Wir klären zuerst die beteiligten Größen und Einheiten. Anschließend betrachten wir, wie sie sich gegenseitig beeinflussen und was das in einem konkreten Beispiel bedeutet.',
+ chemistry:'Chemie untersucht Stoffe, ihre Eigenschaften und ihre Veränderungen. Atome bilden Moleküle und bei einer chemischen Reaktion werden Atome neu angeordnet. Wir können die Teilchenebene mit dem verbinden, was man im Versuch beobachten kann.',
+ language:'Bei Sprache schauen wir auf Bedeutung, Satzbau und Regeln. Eine gute Methode ist, einen Satz in seine Bestandteile zu zerlegen und zu prüfen, welche Funktion jedes Wort hat. Ich kann eine Regel erklären und mit einem neuen Beispiel üben.',
+ history:'Geschichte erklärt, wie Gesellschaften und Ereignisse sich entwickeln. Wir unterscheiden dabei Ursachen, Auslöser, Verlauf und Folgen. So verstehen wir nicht nur, was passiert ist, sondern auch, warum es dazu kam.',
+ general:'Ich kann dein Fach aus einer normalen Nachricht nicht immer sicher erkennen. Erzähl mir einfach den Begriff oder beschreibe, was du verstehen willst. Ich ordne das Thema ein und erkläre es in verständlichen Schritten.'
+ };
+ return intros[k]+': '+explanations[k]+'\n\nLass uns bei deiner konkreten Frage anfangen: Welcher Teil davon ist für dich gerade am unklarsten?';
 }
 async function runVexoraEngine(input){
- // Aktueller Fallback läuft lokal. Später wird hier ein geschützter
- // Server-Endpunkt der gemeinsamen Engine angesprochen – niemals mit
- // einem geheimen API-Schlüssel direkt aus dem Browser.
- if(VEXORA_ENGINE_CONFIG.transport === 'local-prototype'){
-  return tutorHelp(input.question,input.subject);
- }
- throw new Error('Kein sicherer Engine-Endpunkt eingerichtet.');
+ // Noch lokaler Prototyp: die Erklärungen sind thematische Vorlagen,
+ // kein verbundenes Sprachmodell und kein frei denkendes KI-System.
+ return tutorHelp(input.question);
 }
 $('tutorForm').addEventListener('submit',async e=>{
  e.preventDefault();
@@ -131,13 +139,22 @@ $('tutorForm').addEventListener('submit',async e=>{
  tutorSay(q,'user');
  const submit=e.submitter;
  if(submit)submit.disabled=true;
- try{
-  const answer=await runVexoraEngine({question:q,subject:$('tutorSubject').value,profile:VEXORA_ENGINE_CONFIG.policyProfile});
-  tutorSay(answer);
- }catch{tutorSay('Die KI-Engine ist gerade nicht verbunden. Der lokale Lernmodus bleibt verfügbar.');}
  $('tutorQuestion').value='';
+ const thinking=document.createElement('div');
+ thinking.className='tutor-msg tutor-thinking';
+ thinking.innerHTML='Vexora denkt<span class="thinking-dots"><i></i><i></i><i></i></span>';
+ tutorChat.appendChild(thinking);
+ $('aiConversation').scrollTop=$('aiConversation').scrollHeight;
+ try{
+  // Kurze sichtbare Rückmeldung, damit die lokale Demo nicht eingefroren wirkt.
+  await new Promise(resolve=>setTimeout(resolve,650));
+  const answer=await runVexoraEngine({question:q,profile:VEXORA_ENGINE_CONFIG.policyProfile});
+  thinking.remove();tutorSay(answer);
+ }catch{thinking.remove();tutorSay('Die KI-Engine ist gerade nicht verbunden. Der lokale Lernmodus bleibt verfügbar.');}
  if(submit)submit.disabled=false;
+ $('aiConversation').scrollTop=$('aiConversation').scrollHeight;
 });
+$('tutorQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('tutorForm').requestSubmit();}});
 
 function openAi(){$('aiScreen').classList.add('open')}
 function closeAi(){$('aiScreen').classList.remove('open')}
