@@ -1,4 +1,4 @@
-const CACHE='vexora-school-v2';
+const CACHE='vexora-school-v3';
 const FILES=['./','./index.html','./manifest.webmanifest','./assets/vexora-school.svg','./assets/vexora-ai-engine.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
