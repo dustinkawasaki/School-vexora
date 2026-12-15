@@ -2,12 +2,12 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1020"><title>Vexora School</title>
+<meta name="theme-color" content="#10091c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/vexora-school.svg" type="image/svg+xml"><title>Vexora School</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#141c31;--panel2:#1b2742;--text:#eef3ff;--muted:#9ba9c4;--accent:#65a7ff;--line:#293653;--safe:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,Arial,sans-serif;min-height:100vh}
 header{height:64px;padding:0 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#0b1020f2;z-index:5;backdrop-filter:blur(12px)}
-.brand{font-weight:850;font-size:19px;letter-spacing:.3px}.brand span{color:var(--accent)}.tag{background:#203d62;color:#cfe3ff;padding:5px 9px;border-radius:99px;font-size:11px}
+.school-brand{display:flex;align-items:center;gap:14px}.school-brand img{width:64px;height:64px;object-fit:contain}.school-brand h1{font-size:25px}.school-brand p{margin:4px 0}.install-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;margin:0 0 16px;background:#1a1230;border:1px solid #6635a3;border-radius:15px}.install-card[hidden]{display:none}.install-card small{display:block;color:var(--muted);margin-top:4px}.brand{font-weight:850;font-size:19px;letter-spacing:.3px}.brand span{color:var(--accent)}.tag{background:#203d62;color:#cfe3ff;padding:5px 9px;border-radius:99px;font-size:11px}
 main{max-width:760px;margin:0 auto;padding:24px 16px calc(100px + var(--safe))}.welcome{margin:4px 0 22px}.welcome h1{font-size:26px;margin:0 0 6px}.muted{color:var(--muted)}
 .page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
@@ -36,7 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 <header><div class="brand">VEXORA <span>SCHOOL</span></div><span class="tag">Lokale Vorschau</span></header>
 <main>
 <section class="page active" id="home">
-<div class="welcome"><h1>Willkommen bei Vexora School</h1><p class="muted">Dein digitaler Schulbereich – direkt auf deinem Gerät.</p></div>
+<div class="welcome"><div class="school-brand"><img src="assets/vexora-school.svg" alt="Vexora School Logo"><div><h1>Willkommen bei Vexora School</h1><p class="muted">Dein digitaler Schulbereich – direkt auf deinem Gerät.</p></div></div><p class="muted">Dein digitaler Schulbereich – direkt auf deinem Gerät.</p></div>
 <div class="cards">
 <button class="card" data-go="timetable"><div class="tile"><span class="icon">📅</span><div><h3>Stundenplan</h3><p>Deine Termine ansehen und eintragen</p></div></div></button>
 <button class="card" data-go="notices"><div class="tile"><span class="icon">📢</span><div><h3>Mitteilungen</h3><p>Lokale Beispiel-Mitteilungen</p></div></div></button>
