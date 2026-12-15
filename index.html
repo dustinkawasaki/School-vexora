@@ -69,7 +69,7 @@ main{width:min(1120px,100%);margin:auto;padding:25px 20px calc(110px + var(--saf
  <div class="tutor-chat" id="tutorChat" aria-live="polite"><div class="tutor-msg">Hi! Schreib einfach ganz normal, was du wissen möchtest. Ich erkenne das Fach automatisch und erkläre es Schritt für Schritt.</div></div></div>
  <form id="tutorForm" class="tutor-compose">
  <textarea class="field" id="tutorQuestion" maxlength="700" placeholder="Schreib deine Frage …" required></textarea>
- <button class="btn" type="submit">Lernhinweis holen →</button><div class="tutor-note">Enter zum Senden · Fach wird automatisch erkannt · Schul-Profil aktiv</div></form></div>
+ <button class="btn" id="sendTutorQuestion" type="submit">Senden</button><div class="tutor-note">Enter zum Senden · Fach wird automatisch erkannt · Schul-Profil aktiv</div></form></div>
  <div class="ai-tools">
   <button class="btn secondary" type="button" id="reportAnswer" disabled>Antwort korrigieren lassen</button>
   <button class="btn ghost" type="button" id="openTeacherReview">Lehrer-Prüfung (Testmodus)</button>
@@ -84,7 +84,7 @@ main{width:min(1120px,100%);margin:auto;padding:25px 20px calc(110px + var(--saf
    <p class="muted">Hier können Testkorrekturen bestätigt oder abgelehnt werden. Dies ist noch keine echte Lehrer-Anmeldung: Ohne Server und geprüfte Lehrerrolle wäre eine Freigabe auf einer öffentlichen Website nicht sicher.</p>
    <div id="reviewQueue" class="review-list"></div>
   </div>
-  <div class="engine-version">Vexora AI Engine 0.2 · lokales Lernen &amp; Korrektur-Workflow</div>
+  <div class="engine-version">Vexora AI Engine 0.2.1 · Senden &amp; Korrektur-Fix</div>
  </div>
  <div class="ai-bottom"><div class="ai-status"><span><i class="dot"></i>Vexora School-Profil</span><span>Engine lokal · keine Cloud</span></div></div>
 </div>
@@ -159,10 +159,24 @@ const ENGINE_KNOWLEDGE=[
 ];
 function detectTutorSubject(q){const words=engineTokens(q);let best={score:0,subject:'Allgemein'};for(const area of ENGINE_KNOWLEDGE){const score=area.terms.reduce((n,t)=>n+(words.some(w=>w===t||w.startsWith(t)&&t.length>4)?1:0),0);if(score>best.score)best={score,subject:area.subject}}return best.subject}
 function findEngineKnowledge(q){
+ const qTokens=new Set(engineTokens(q));
  let best=null,score=0;
- for(const area of ENGINE_KNOWLEDGE)for(const fact of area.facts){const s=Math.max(...fact.terms.map(t=>engineSimilarity(q,t)));if(s>score){score=s;best={subject:area.subject,text:fact.text,score}}}
- for(const [term,entry] of Object.entries(engineMemory)){const s=Math.max(engineSimilarity(q,term),...(entry.aliases||[]).map(a=>engineSimilarity(q,a)));if(s>score){score=s;best={subject:entry.subject||'Lehrerwissen',text:entry.explanation,score,learned:true}}}
- return score>=0.16?best:null;
+ // Geprüfte lokale Korrekturen haben Vorrang vor den eingebauten Basis-Erklärungen.
+ for(const [term,entry] of Object.entries(engineMemory)){
+  if(!entry||typeof entry.explanation!=='string')continue;
+  const aliases=Array.isArray(entry.aliases)?entry.aliases:[];
+  const aliasTokens=new Set([...engineTokens(term),...aliases.flatMap(a=>engineTokens(a))]);
+  let overlap=0;for(const token of qTokens)if(aliasTokens.has(token))overlap++;
+  const coverage=qTokens.size?overlap/qTokens.size:0;
+  const phrase=engineSimilarity(q,term);
+  const s=Math.max(phrase,coverage);
+  if(s>score){score=s;best={subject:entry.subject||'Gespeichertes Wissen',text:entry.explanation,score,learned:true,approved:entry.approved===true}}
+ }
+ for(const area of ENGINE_KNOWLEDGE)for(const fact of area.facts){
+  const s=Math.max(...fact.terms.map(t=>engineSimilarity(q,t)));
+  if(s>score){score=s;best={subject:area.subject,text:fact.text,score}}
+ }
+ return score>=0.12?best:null;
 }
 function teachVexora(input){
  const m=input.match(/^(?:lerne|merke dir|speichere)\s*:\s*([^=]{2,70})\s*=\s*(.{8,600})$/i);
@@ -186,33 +200,41 @@ async function runVexoraEngine(input){
 $('tutorForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const q=$('tutorQuestion').value.trim();if(!q)return;
- tutorSay(q,'user');
- const submit=e.submitter;
+ const submit=$('sendTutorQuestion')||e.submitter;
  if(submit)submit.disabled=true;
  $('tutorQuestion').value='';
+ tutorSay(q,'user');
  const thinking=document.createElement('div');
  thinking.className='tutor-msg tutor-thinking';
- thinking.innerHTML='Vexora denkt<span class="thinking-dots"><i></i><i></i><i></i></span>';
+ thinking.textContent='Vexora denkt …';
  tutorChat.appendChild(thinking);
  $('aiConversation').scrollTop=$('aiConversation').scrollHeight;
  try{
-  // Kurze sichtbare Rückmeldung, damit die lokale Demo nicht eingefroren wirkt.
-  await new Promise(resolve=>setTimeout(resolve,650));
+  await new Promise(resolve=>setTimeout(resolve,250));
   const answer=await runVexoraEngine({question:q,profile:VEXORA_ENGINE_CONFIG.policyProfile});
-  thinking.remove();lastEngineQuestion=q;lastEngineAnswer=answer;tutorSay(answer);$('reportAnswer').disabled=false;
- }catch{thinking.remove();tutorSay('Die KI-Engine ist gerade nicht verbunden. Der lokale Lernmodus bleibt verfügbar.');}
- if(submit)submit.disabled=false;
- $('aiConversation').scrollTop=$('aiConversation').scrollHeight;
+  thinking.remove();
+  lastEngineQuestion=q;lastEngineAnswer=answer;
+  tutorSay(answer);
+  $('reportAnswer').disabled=false;
+ }catch(error){
+  thinking.remove();
+  tutorSay('Beim Verarbeiten ist ein Fehler aufgetreten. Bitte versuche es noch einmal.');
+  console.error('Vexora AI Engine:',error);
+ }finally{
+  if(submit)submit.disabled=false;
+  $('aiConversation').scrollTop=$('aiConversation').scrollHeight;
+ }
 });
 $('tutorQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('tutorForm').requestSubmit();}});
 
 $('reportAnswer').addEventListener('click',()=>{$('correctionPanel').classList.toggle('open');$('correctionText').focus()});
 $('submitCorrection').addEventListener('click',()=>{
  const correction=$('correctionText').value.trim();
- if(!lastEngineQuestion||!lastEngineAnswer){notify('Noch keine Antwort zum Korrigieren vorhanden.');return}
- if(correction.length<8){notify('Bitte beschreibe die richtige Erklärung etwas genauer.');return}
+ if(!lastEngineQuestion||!lastEngineAnswer){notify('Bitte stelle zuerst eine KI-Frage.');return}
+ if(correction.length<8){notify('Bitte gib eine verständliche Korrektur mit mindestens 8 Zeichen ein.');return}
  correctionQueue.unshift({id:Date.now(),question:lastEngineQuestion,oldAnswer:lastEngineAnswer,correction,status:'pending',created:new Date().toISOString()});
- persistEngine();$('correctionText').value='';$('correctionPanel').classList.remove('open');renderReviewQueue();notify('Korrektur zur Lehrerprüfung vorgemerkt.');
+ if(!persistEngine()){correctionQueue.shift();notify('Speichern fehlgeschlagen. Bitte prüfe den Gerätespeicher.');return}
+ $('correctionText').value='';$('correctionPanel').classList.remove('open');renderReviewQueue();notify('Korrektur wurde zur Prüfung gespeichert.');
 });
 $('openTeacherReview').addEventListener('click',()=>{$('teacherPanel').classList.toggle('open');renderReviewQueue()});
 function renderReviewQueue(){
@@ -229,9 +251,16 @@ function renderReviewQueue(){
   if(item.status==='pending'){
    const approve=document.createElement('button');approve.className='btn';approve.textContent='Im Testmodus bestätigen';
    approve.addEventListener('click',()=>{
-    const key=item.question.trim().slice(0,70);
-    engineMemory[key]={explanation:item.correction,subject:'Lehrer-Korrektur (lokal)',aliases:engineTokens(item.question),approved:true};
-    item.status='approved';item.approvedAt=new Date().toISOString();persistEngine();renderReviewQueue();notify('Korrektur im lokalen Testmodus übernommen.');
+    const key=item.question.trim().slice(0,120);
+    const previous=engineMemory[key];
+    engineMemory[key]={explanation:item.correction,subject:'Lehrer-Korrektur (lokal)',aliases:[item.question,...engineTokens(item.question)],approved:true,approvedAt:new Date().toISOString()};
+    item.status='approved';item.approvedAt=new Date().toISOString();
+    if(!persistEngine()){
+     if(previous)engineMemory[key]=previous;else delete engineMemory[key];
+     item.status='pending';delete item.approvedAt;
+     notify('Korrektur konnte nicht gespeichert werden.');return;
+    }
+    renderReviewQueue();notify('Korrektur wurde übernommen und wird bei passenden Fragen verwendet.');
    });
    const reject=document.createElement('button');reject.className='btn secondary';reject.textContent='Ablehnen';
    reject.addEventListener('click',()=>{item.status='rejected';persistEngine();renderReviewQueue();});
