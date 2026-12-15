@@ -65,7 +65,7 @@ main{width:min(1120px,100%);margin:auto;padding:25px 20px calc(110px + var(--saf
 <div class="ai-screen" id="aiScreen" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
  <div class="ai-top"><div class="ai-brand"><img src="./assets/vexora-ai-engine.svg" alt=""><span id="aiTitle">Vexora AI</span></div><button class="round" id="closeAi" aria-label="KI schließen">×</button></div>
  <div class="ai-body">
- <div class="ai-conversation" id="aiConversation"><div class="ai-welcome"><img src="./assets/vexora-ai-engine.svg" alt="Vexora AI Engine"><div class="eyebrow">VEXORA SCHOOL · LERNMODUS</div><h1>Ich helfe dir, es selbst zu verstehen.</h1><p class="muted">Schulischer Lernmodus der Vexora AI Engine – mit den Lernregeln von Vexora School.</p><p class="muted">Keine fertigen Hausaufgaben · Schritt für Schritt · Du denkst selbst mit</p></div>
+ <div class="ai-conversation" id="aiConversation"><div class="ai-welcome"><img src="./assets/vexora-ai-engine.svg" alt="Vexora AI Engine"><div class="eyebrow">VEXORA SCHOOL · LERNMODUS</div><h1>Ich helfe dir, es selbst zu verstehen.</h1><p class="muted">Schulischer Lernmodus mit eingebautem Grundwissen in Schulfächern sowie Medizin und Gesundheit. Lehrer können das Wissen später gezielt erweitern.</p><p class="muted">Keine fertigen Hausaufgaben · Schritt für Schritt · Du denkst selbst mit</p></div>
  <div class="tutor-chat" id="tutorChat" aria-live="polite"><div class="tutor-msg">Hi! Schreib einfach ganz normal, was du wissen möchtest. Ich erkenne das Fach automatisch und erkläre es Schritt für Schritt.</div></div></div>
  <form id="tutorForm" class="tutor-compose">
  <textarea class="field" id="tutorQuestion" maxlength="700" placeholder="Schreib deine Frage …" required></textarea>
@@ -84,7 +84,7 @@ main{width:min(1120px,100%);margin:auto;padding:25px 20px calc(110px + var(--saf
    <p class="muted">Hier können Testkorrekturen bestätigt oder abgelehnt werden. Dies ist noch keine echte Lehrer-Anmeldung: Ohne Server und geprüfte Lehrerrolle wäre eine Freigabe auf einer öffentlichen Website nicht sicher.</p>
    <div id="reviewQueue" class="review-list"></div>
   </div>
-  <div class="engine-version">Vexora AI Engine 0.2.1 · Senden &amp; Korrektur-Fix</div>
+  <div class="engine-version">Vexora AI Engine 0.3 · Erweitertes Grundwissen</div>
  </div>
  <div class="ai-bottom"><div class="ai-status"><span><i class="dot"></i>Vexora School-Profil</span><span>Engine lokal · keine Cloud</span></div></div>
 </div>
@@ -155,6 +155,45 @@ const ENGINE_KNOWLEDGE=[
  {subject:'Geschichte',terms:['geschichte','mittelalter','roemer','römer','revolution'],facts:[
   {terms:['mittelalter'],text:'Das Mittelalter ist eine historische Epoche Europas zwischen Antike und Früher Neuzeit. Die genaue zeitliche Einteilung hängt vom Land und Thema ab.'},
   {terms:['revolution'],text:'Eine Revolution ist ein grundlegender politischer oder gesellschaftlicher Umbruch. Zur Untersuchung gehören Ursachen, beteiligte Gruppen, Verlauf und Folgen.'}
+ ]}
+
+ {subject:'Deutsch',terms:['deutsch','rechtschreibung','grammatik','satzbau','wortarten','komma','textanalyse','interpretation'],facts:[
+  {terms:['rechtschreibung'],text:'Rechtschreibung umfasst die Regeln, nach denen Wörter korrekt geschrieben werden. Im Deutschen schreibt man zum Beispiel alle Nomen groß. Bei Unsicherheit helfen Wörterbuch und Rechtschreibregeln.'},
+  {terms:['wortarten','nomen','verb','adjektiv'],text:'Wortarten beschreiben die Aufgaben von Wörtern: Nomen benennen Dinge oder Begriffe, Verben drücken Handlungen oder Zustände aus und Adjektive beschreiben Eigenschaften. Artikel begleiten häufig Nomen.'},
+  {terms:['satzbau'],text:'Im deutschen Aussagesatz steht das finite Verb normalerweise an zweiter Stelle. In Fragen und Nebensätzen kann die Verbposition anders sein. Satzglieder lassen sich oft durch Umstellprobe erkennen.'},
+  {terms:['komma'],text:'Kommas strukturieren Sätze. Sie stehen unter anderem zwischen Haupt- und Nebensatz sowie bei Aufzählungen. Die genaue Zeichensetzung hängt vom Satzbau ab.'},
+  {terms:['textanalyse','interpretation'],text:'Bei einer Textanalyse untersuchst du Inhalt, Aufbau, Sprache und Wirkung. Belege deine Beobachtungen mit passenden Textstellen und trenne Beschreibung von eigener Deutung.'}
+ ]},
+ {subject:'Englisch',terms:['englisch','english','vokabeln','zeiten','simple present','present progressive','past tense'],facts:[
+  {terms:['simple present'],text:'Das Simple Present beschreibt Gewohnheiten, allgemeine Tatsachen und regelmäßige Abläufe. Bei he, she und it bekommt das Vollverb meistens ein -s: She plays.'},
+  {terms:['present progressive'],text:'Das Present Progressive beschreibt Handlungen, die gerade stattfinden. Es wird mit am, is oder are und der -ing-Form gebildet: I am learning.'},
+  {terms:['past tense','simple past'],text:'Das Simple Past beschreibt abgeschlossene Handlungen in der Vergangenheit. Regelmäßige Verben erhalten meist -ed; unregelmäßige Verben haben eigene Formen.'},
+  {terms:['vokabeln'],text:'Lerne Vokabeln am besten im Zusammenhang mit Beispielsätzen. Achte auf Bedeutung, Aussprache, Wortart und typische Wortverbindungen.'}
+ ]},
+ {subject:'Erdkunde',terms:['erdkunde','geografie','geographie','klima','wetter','kontinent','ozean','bevölkerung'],facts:[
+  {terms:['wetter','klima'],text:'Wetter beschreibt den aktuellen Zustand der Atmosphäre an einem Ort. Klima bezeichnet typische Wetterverhältnisse einer Region über einen langen Zeitraum, üblicherweise mindestens 30 Jahre.'},
+  {terms:['kontinent','ozean'],text:'Kontinente sind große zusammenhängende Landmassen. Ozeane sind die großen zusammenhängenden Salzwasserflächen der Erde.'},
+  {terms:['bevölkerung'],text:'Bevölkerungsgeografie untersucht, wo Menschen leben und wie sich Bevölkerungszahl, Altersstruktur und Verteilung verändern.'}
+ ]},
+ {subject:'Medizin und Gesundheit',terms:['medizin','gesundheit','anatomie','körper','krankheit','symptom','erste hilfe','notruf','puls','blutdruck','sauerstoffsättigung','blutzucker','medikament','psychische gesundheit','adhs','schlaf','herz','lunge','gehirn','verdauung'],facts:[
+  {terms:['anatomie','organe','körper'],text:'Anatomie ist die Lehre vom Aufbau des Körpers. Zu wichtigen Organsystemen gehören Herz-Kreislauf-System, Atmungssystem, Verdauungssystem, Nervensystem und Bewegungsapparat.'},
+  {terms:['herz','herzschlag','kreislauf'],text:'Das Herz ist ein Muskel, der Blut durch den Körper pumpt. Das Blut transportiert unter anderem Sauerstoff und Nährstoffe zu den Geweben und nimmt Abfallstoffe auf.'},
+  {terms:['lunge','atmung','atmen'],text:'Bei der Atmung gelangt Luft in die Lunge. In den Lungenbläschen wird Sauerstoff ins Blut aufgenommen und Kohlendioxid aus dem Blut an die Ausatemluft abgegeben.'},
+  {terms:['gehirn','nervensystem'],text:'Das Gehirn verarbeitet Informationen und steuert viele Körperfunktionen. Zusammen mit Rückenmark und Nerven bildet es das Nervensystem.'},
+  {terms:['verdauung'],text:'Bei der Verdauung wird Nahrung mechanisch und chemisch zerlegt. Nährstoffe werden vor allem im Dünndarm aufgenommen; unverdauliche Reste gelangen in den Dickdarm.'},
+  {terms:['zelle','zellen'],text:'Der menschliche Körper besteht aus vielen spezialisierten Zellen. Ähnliche Zellen bilden Gewebe; verschiedene Gewebe arbeiten in Organen zusammen.'},
+  {terms:['puls','herzfrequenz'],text:'Der Puls beschreibt die fühlbare Druckwelle des Herzschlags in einer Arterie. Er verändert sich unter anderem durch Bewegung, Ruhe, Aufregung, Fieber und Alter. Ein einzelner Messwert reicht nicht für eine Diagnose.'},
+  {terms:['blutdruck'],text:'Der Blutdruck beschreibt den Druck des Blutes auf die Gefäßwände. Der obere Wert wird systolisch, der untere diastolisch genannt. Messwerte hängen unter anderem von Situation, Messmethode und Person ab; auffällige Werte sollten fachlich eingeordnet werden.'},
+  {terms:['sauerstoffsättigung','spo2'],text:'Die Sauerstoffsättigung (SpO₂) ist eine Schätzung, wie viel des Hämoglobins im Blut mit Sauerstoff beladen ist. Finger-Messgeräte können durch Bewegung, kalte Hände oder andere Faktoren ungenau sein. Bei Atemnot oder starken Beschwerden zählt der Zustand der Person, nicht nur der Messwert.'},
+  {terms:['blutzucker','glukose'],text:'Blutzucker bezeichnet die Menge an Glukose im Blut. Er verändert sich zum Beispiel durch Mahlzeiten, Bewegung, Stress und Erkrankungen. Die Bedeutung eines Messwerts hängt vom Messzeitpunkt und der individuellen Situation ab.'},
+  {terms:['erste hilfe'],text:'Erste Hilfe bedeutet, eine Person bis zum Eintreffen professioneller Hilfe sicher zu unterstützen. Achte zuerst auf Eigenschutz, prüfe die Situation und hole Hilfe. Bei Bewusstlosigkeit, fehlender normaler Atmung, starken Brustschmerzen, schweren Verletzungen oder akuter Lebensgefahr sofort 112 anrufen und den Anweisungen der Leitstelle folgen.'},
+  {terms:['notruf','112'],text:'In Deutschland ist 112 der Notruf für Feuerwehr und Rettungsdienst. Nenne möglichst klar den Ort, was passiert ist, wie viele Menschen Hilfe brauchen und welche Gefahren bestehen. Lege nicht auf, bevor die Leitstelle das Gespräch beendet.'},
+  {terms:['krankheit','symptom'],text:'Ein Symptom ist ein wahrnehmbares Zeichen oder eine Beschwerde, die bei einer Erkrankung auftreten kann. Dasselbe Symptom kann viele verschiedene Ursachen haben. Eine KI kann allgemeine Informationen erklären, aber keine ärztliche Untersuchung oder Diagnose ersetzen.'},
+  {terms:['medikament','medikamente'],text:'Medikamente können Beschwerden lindern oder Krankheiten behandeln, haben aber auch Risiken und mögliche Wechselwirkungen. Nimm Medikamente nur entsprechend der ärztlichen oder pharmazeutischen Anweisung und ändere keine Dosis aufgrund einer KI-Antwort.'},
+  {terms:['psychische gesundheit','stress'],text:'Psychische Gesundheit umfasst Gefühle, Denken, Beziehungen und den Umgang mit Belastungen. Schlaf, Bewegung, soziale Unterstützung und Gespräche können hilfreich sein. Wenn Beschwerden anhalten oder den Alltag stark beeinträchtigen, ist eine Vertrauensperson oder medizinische Fachkraft eine gute Anlaufstelle.'},
+  {terms:['adhs'],text:'ADHS ist eine neuroentwicklungsbedingte Störung, bei der unter anderem Aufmerksamkeit, Impulssteuerung und Aktivitätsregulation betroffen sein können. Aus einzelnen Eigenschaften lässt sich keine Diagnose ableiten; Abklärung und Unterstützung erfolgen durch qualifizierte Fachkräfte.'},
+  {terms:['schlaf'],text:'Schlaf unterstützt unter anderem Gedächtnis, Lernen, Stimmung und körperliche Erholung. Ein regelmäßiger Schlafrhythmus und eine ruhige Schlafumgebung können helfen. Schlafprobleme, die länger anhalten oder stark belasten, sollte man ansprechen.'},
+  {terms:['allergie'],text:'Eine Allergie ist eine übermäßige Reaktion des Immunsystems auf eigentlich harmlose Stoffe. Beschwerden können zum Beispiel Haut, Augen oder Atemwege betreffen. Bei plötzlich auftretender Atemnot oder Kreislaufproblemen sofort 112 rufen.'}
  ]}
 ];
 function detectTutorSubject(q){const words=engineTokens(q);let best={score:0,subject:'Allgemein'};for(const area of ENGINE_KNOWLEDGE){const score=area.terms.reduce((n,t)=>n+(words.some(w=>w===t||w.startsWith(t)&&t.length>4)?1:0),0);if(score>best.score)best={score,subject:area.subject}}return best.subject}
