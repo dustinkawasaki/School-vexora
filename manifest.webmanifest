@@ -1,0 +1,19 @@
+{
+  "name": "Vexora School",
+  "short_name": "Vexora",
+  "description": "Dein digitaler Schulbereich",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080610",
+  "theme_color": "#10091c",
+  "icons": [
+    {
+      "src": "assets/vexora-school.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
