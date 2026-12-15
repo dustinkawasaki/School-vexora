@@ -314,8 +314,8 @@ function renderReviewQueue(){
 
 function openAi(){$('aiScreen').classList.add('open')}
 function closeAi(){$('aiScreen').classList.remove('open')}
-$('openAi').addEventListener('click',openAi);$('openAiPromo').addEventListener('click',openAi);$('navAi').addEventListener('click',openAi);$('closeAi').addEventListener('click',closeAi);
-$('settingsBtn').addEventListener('click',()=>showPage('settings'));$('notificationsBtn').addEventListener('click',()=>showPage('notices'));
+$('openAi').addEventListener('click',openAi);$('navAi').addEventListener('click',openAi);$('closeAi').addEventListener('click',closeAi);
+
 $('profileBtn').addEventListener('click',()=>$('profileModal').classList.add('open'));$('closeProfile').addEventListener('click',()=>$('profileModal').classList.remove('open'));$('profileToSettings').addEventListener('click',()=>showPage('settings'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAi();$('profileModal').classList.remove('open')}});
 $('timetableForm').addEventListener('submit',e=>{e.preventDefault();data.timetable.push({subject:$('subject').value.trim(),day:$('day').value.trim(),time:$('time').value.trim()});e.target.reset();save()});
