@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vexora School</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c31;--panel2:#1b2742;--text:#eef3ff;--muted:#9ba9c4;--accent:#65a7ff;--line:#293653}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,Arial,sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:20px}.brand span{color:var(--accent)}
+main{max-width:1000px;margin:32px auto;padding:0 18px}.welcome{margin-bottom:24px}.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 8px}.tile{display:flex;align-items:center;gap:12px}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:#071326}
+.ai-tile{width:100%;text-align:left;background:linear-gradient(130deg,#1b3153,#18223a);color:var(--text);border:1px solid #3b5f91}
+.ai-tile small{display:block;color:#b9c9e6;font-weight:400;margin-top:4px}
+.icon{font-size:25px}.tag{display:inline-block;background:#203d62;color:#cfe3ff;padding:4px 9px;border-radius:99px;font-size:12px}
+.overlay{display:none;position:fixed;inset:0;background:#050914cc;align-items:center;justify-content:center;padding:18px}
+.overlay.open{display:flex}.modal{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 70px #0009}
+.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:var(--panel2);color:var(--text);font-size:20px;padding:6px 12px}
+.ai-mark{font-size:36px;margin:12px 0}.notice{background:#1b2b47;border:1px solid #36537c;border-radius:12px;padding:14px;margin:18px 0}
+footer{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+</style></head><body>
+<header><div class="brand">VEXORA <span>SCHOOL</span></div><span class="tag">Website-Vorschau</span></header>
+<main><section class="welcome"><h1>Willkommen bei Vexora School</h1><p class="muted">Eine zentrale Plattform für Schüler, Lehrkräfte und Schulverwaltung.</p></section>
+<section class="cards">
+<div class="card"><div class="tile"><span class="icon">📅</span><div><h3>Stundenplan</h3><div class="muted">Dein Schultag auf einen Blick</div></div></div></div>
+<div class="card"><div class="tile"><span class="icon">📢</span><div><h3>Mitteilungen</h3><div class="muted">Neuigkeiten der Schule</div></div></div></div>
+<div class="card"><div class="tile"><span class="icon">💬</span><div><h3>Nachrichten</h3><div class="muted">Kommunikation im Schulbereich</div></div></div></div>
+<button class="card ai-tile" id="openAi"><span class="tile"><span class="icon">✦</span><span><strong>Vexora AI</strong><small>Ein eigener KI-Bereich – bald verfügbar</small></span></span></button>
+</section></main>
+<footer>Vexora School · Frühe Design-Vorschau – noch kein produktives Schulsystem</footer>
+<div class="overlay" id="aiDialog" role="dialog" aria-modal="true" aria-labelledby="aiTitle"><div class="modal">
+<div class="modal-head"><h2 id="aiTitle">✦ Vexora AI</h2><button class="close" id="closeAi" aria-label="Fenster schließen">×</button></div>
+<div class="ai-mark">✦</div><h3>Vexora AI kommt bald.</h3><p class="muted">Vexora AI befindet sich noch in Entwicklung. Wir arbeiten daran, diesen Bereich vorzubereiten.</p>
+<div class="notice">Dieser Bereich ist aktuell nur eine Vorschau. Es werden noch keine Nachrichten an eine KI gesendet.</div><button id="done">Alles klar</button>
+</div></div>
+<script>
+const dialog=document.getElementById('aiDialog');
+function openDialog(){dialog.classList.add('open')}function closeDialog(){dialog.classList.remove('open')}
+document.getElementById('openAi').addEventListener('click',openDialog);
+document.getElementById('closeAi').addEventListener('click',closeDialog);
+document.getElementById('done').addEventListener('click',closeDialog);
+dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog()});
+</script></body></html>
