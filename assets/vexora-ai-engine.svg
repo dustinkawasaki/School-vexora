@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0eaff"/><stop offset=".45" stop-color="#9b63ff"/><stop offset="1" stop-color="#321064"/></linearGradient>
+ <radialGradient id="core"><stop stop-color="#fff"/><stop offset=".22" stop-color="#d7aaff"/><stop offset=".55" stop-color="#8c27ff"/><stop offset="1" stop-color="#210044"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="metal" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#7e7b91"/><stop offset=".35" stop-color="#171522"/><stop offset=".7" stop-color="#3d3850"/><stop offset="1" stop-color="#090810"/></linearGradient>
+</defs>
+<rect x="12" y="12" width="488" height="488" rx="88" fill="#08070e" stroke="#7432d8" stroke-width="5"/>
+<g fill="none" stroke="#8f39ff" stroke-width="5" stroke-linecap="round" filter="url(#glow)">
+ <path d="M256 25V140 M256 372V487 M25 256H140 M372 256H487"/>
+ <path d="M85 85L174 174 M338 338L427 427 M427 85L338 174 M174 338L85 427"/>
+ <path d="M160 35V112H190V150 M352 35V112H322V150 M160 477V400H190V362 M352 477V400H322V362"/>
+ <path d="M35 160H112V190H150 M477 160H400V190H362 M35 352H112V322H150 M477 352H400V322H362"/>
+</g>
+<g fill="#d6b7ff" stroke="#8c32ff" stroke-width="5" filter="url(#glow)">
+ <circle cx="85" cy="85" r="8"/><circle cx="427" cy="85" r="8"/><circle cx="85" cy="427" r="8"/><circle cx="427" cy="427" r="8"/>
+ <circle cx="256" cy="25" r="8"/><circle cx="256" cy="487" r="8"/><circle cx="25" cy="256" r="8"/><circle cx="487" cy="256" r="8"/>
+</g>
+<path d="M160 145H352L367 160V352L352 367H160L145 352V160Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="9"/>
+<path d="M190 183H322L329 190V322L322 329H190L183 322V190Z" fill="#090711" stroke="#9b55ff" stroke-width="5"/>
+<path d="M256 198L314 256L256 314L198 256Z" fill="url(#core)" stroke="#d7b4ff" stroke-width="5" filter="url(#glow)"/>
+<path d="M256 220L292 256L256 292L220 256Z" fill="none" stroke="#f4eaff" stroke-width="4" filter="url(#glow)"/>
+</svg>
