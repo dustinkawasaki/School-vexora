@@ -1,112 +1,108 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10091c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/vexora-school.svg" type="image/svg+xml"><title>Vexora School</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090611">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/vexora-school.svg" type="image/svg+xml">
+<title>Vexora School</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#141c31;--panel2:#1b2742;--text:#eef3ff;--muted:#9ba9c4;--accent:#65a7ff;--line:#293653;--safe:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,Arial,sans-serif;min-height:100vh}
-header{height:64px;padding:0 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#0b1020f2;z-index:5;backdrop-filter:blur(12px)}
-.school-brand{display:flex;align-items:center;gap:14px}.school-brand img{width:64px;height:64px;object-fit:contain}.school-brand h1{font-size:25px}.school-brand p{margin:4px 0}.install-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;margin:0 0 16px;background:#1a1230;border:1px solid #6635a3;border-radius:15px}.install-card[hidden]{display:none}.install-card small{display:block;color:var(--muted);margin-top:4px}.brand{font-weight:850;font-size:19px;letter-spacing:.3px}.brand span{color:var(--accent)}.tag{background:#203d62;color:#cfe3ff;padding:5px 9px;border-radius:99px;font-size:11px}
-main{max-width:760px;margin:0 auto;padding:24px 16px calc(100px + var(--safe))}.welcome{margin:4px 0 22px}.welcome h1{font-size:26px;margin:0 0 6px}.muted{color:var(--muted)}
-.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
-.tile{display:flex;align-items:center;gap:11px}.icon{font-size:25px}.card h3{margin:0 0 5px;font-size:16px}.card p{margin:6px 0;color:var(--muted);font-size:14px}
-button,input,textarea{font:inherit}button{border:0;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer;background:var(--accent);color:#071326}
-button:active{transform:scale(.98)}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-button.card{width:100%;text-align:left;color:var(--text)}.ai-tile{background:linear-gradient(130deg,#1b3153,#18223a);border-color:#3b5f91}
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 8px calc(8px + var(--safe));background:#10182bf5;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:3px;backdrop-filter:blur(14px)}
-.nav-btn{background:transparent;color:var(--muted);padding:8px 2px;border-radius:12px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.nav-btn .nav-icon{font-size:20px}.nav-btn.active{background:#203d62;color:#eaf3ff}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.section-head h1{font-size:24px;margin:0}
-.item{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:13px;margin:9px 0}.item strong{display:block}.item small{color:var(--muted)}
-form{display:grid;gap:9px;margin:12px 0}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0e172a;color:var(--text)}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
-.empty{padding:18px;text-align:center;color:var(--muted);background:var(--panel);border-radius:14px;border:1px dashed var(--line)}
-.ai-screen{display:none;position:fixed;inset:0;z-index:30;background:var(--bg);padding:env(safe-area-inset-top) 0 calc(12px + var(--safe));flex-direction:column}
-.ai-screen.open{display:flex}.ai-header{height:62px;padding:0 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.ai-content{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px;max-width:520px;width:100%;margin:auto}
-.ai-symbol{width:min(190px,52vw);height:min(190px,52vw);object-fit:contain;margin-bottom:22px;filter:drop-shadow(0 0 24px #8b35ff55)}.ai-brand{display:flex;align-items:center;gap:10px}.ai-brand img{width:30px;height:30px;object-fit:contain}.ai-content h1{font-size:27px;margin:0 0 10px}.notice{background:#1b2b47;border:1px solid #36537c;border-radius:13px;padding:14px;margin:18px 0;color:#d9e7ff;font-size:14px}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
-@media(min-width:650px){main{padding-top:32px}.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(600px,calc(100% - 24px));bottom:12px;border:1px solid var(--line);border-radius:18px;padding:8px}.welcome h1{font-size:30px}}
-@media(max-width:390px){.cards{grid-template-columns:1fr}.welcome h1{font-size:23px}}
+:root{color-scheme:dark;--bg:#07060c;--panel:#100d1a;--panel2:#171125;--line:#35234e;--purple:#a855f7;--purple2:#7518dc;--text:#f7f2ff;--muted:#b7a9cc;--safe:env(safe-area-inset-bottom,0px);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% -18%,#37115b 0,transparent 44%),linear-gradient(180deg,#090611,#050409 78%);font-size:15px}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #c084fc;outline-offset:3px}
+.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 1120px)/2));border-bottom:1px solid #ffffff12;background:#090611d9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px}.brand img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 12px #9b42ff66)}.brand strong{display:block;font-size:19px;letter-spacing:2px}.brand small{display:block;color:#b56cff;letter-spacing:5px;font-weight:800;font-size:11px}.top-actions{display:flex;align-items:center;gap:10px}.round{width:42px;height:42px;border-radius:14px;border:1px solid #58317a;background:#130d20;color:white;font-size:19px;display:grid;place-items:center}.avatar{border-radius:50%;border:2px solid #a855f7;color:#e8cfff;background:#211333;width:42px;height:42px;font-weight:800}
+main{width:min(1120px,100%);margin:auto;padding:25px 20px calc(110px + var(--safe))}.page{display:none}.page.active{display:block}.hero{position:relative;overflow:hidden;padding:28px 26px 26px;border:1px solid #54277a;border-radius:25px;background:linear-gradient(110deg,#100b1b 8%,#211039 58%,#120a1c);box-shadow:0 12px 45px #0008;margin-bottom:19px}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,#9b42ff13 65%,transparent),repeating-linear-gradient(135deg,transparent 0 38px,#b56cff0b 39px 40px);pointer-events:none}.hero-content{position:relative;z-index:1}.eyebrow{color:#c084fc;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(25px,5vw,36px);line-height:1.15;margin:9px 0 5px}.hero p{margin:0;color:#d4c6e8}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{padding:7px 11px;border:1px solid #7944a5;border-radius:99px;background:#1a102a;color:#eadbff;font-size:12px}
+.install{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;margin:0 0 20px;border:1px solid #633493;border-radius:17px;background:linear-gradient(100deg,#1b102d,#100c19);box-shadow:0 0 24px #8b35ff12}.install[hidden]{display:none}.install-copy{display:flex;align-items:center;gap:12px}.install-icon{width:42px;height:42px;border-radius:13px;background:#32105a;color:#d7aaff;display:grid;place-items:center;font-size:20px}.install strong{display:block}.install small{display:block;color:var(--muted);margin-top:3px}.btn{border:1px solid #a855f7;background:linear-gradient(135deg,#a855f7,#6d19cf);color:white;border-radius:12px;padding:11px 16px;font-weight:750;box-shadow:0 5px 20px #7c20d944}.btn.secondary{background:#171023;border-color:#54336e;box-shadow:none;color:#eee2ff}.btn.ghost{background:transparent;border-color:#49305d;box-shadow:none;color:#d9c8ee}
+.section-label{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.section-label h2{font-size:15px;letter-spacing:1.5px;text-transform:uppercase;margin:0}.section-label span{font-size:12px;color:#b88ae7}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tile{position:relative;display:flex;align-items:center;gap:14px;min-height:105px;text-align:left;padding:18px;border:1px solid #3c2853;border-radius:19px;background:linear-gradient(145deg,#171022,#0d0a14);color:var(--text);box-shadow:inset 0 1px #ffffff08;transition:.18s}.tile:hover{border-color:#9b50df;transform:translateY(-2px);box-shadow:0 8px 26px #7d29d322}.tile .glyph{width:53px;height:53px;flex:0 0 53px;border-radius:16px;display:grid;place-items:center;color:#d8aaff;font-size:26px;background:radial-gradient(circle at 30% 20%,#54227d,#1b102b 75%);border:1px solid #673c8c;box-shadow:0 0 18px #922cff24}.tile strong{display:block;font-size:16px}.tile small{display:block;color:#bbaed0;margin-top:5px;font-size:12px}.tile .arrow{margin-left:auto;color:#bd7aff;font-size:21px}.tile.ai{border-color:#7b36bd;background:linear-gradient(120deg,#241039,#100b19 70%)}.tile.ai .glyph{background:linear-gradient(145deg,#6e1bb2,#1d0e2d);box-shadow:0 0 25px #a855f755}
+.ai-promo{position:relative;overflow:hidden;display:grid;grid-template-columns:190px 1fr;align-items:center;gap:22px;padding:22px;margin-top:23px;border:1px solid #8a42c8;border-radius:22px;background:radial-gradient(ellipse at 15% 50%,#45116b,#130b20 56%,#0b0812);box-shadow:0 0 28px #8d36e52b}.ai-promo:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 24px,#b56cff0b 25px 26px);pointer-events:none}.ai-promo img{width:100%;max-width:180px;filter:drop-shadow(0 0 18px #9a3fff70);position:relative;z-index:1}.ai-copy{position:relative;z-index:1}.ai-copy h2{margin:0 0 7px;font-size:27px}.ai-copy p{color:#c8b7dc;margin:0 0 16px;line-height:1.5}.prompt-preview{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #65428a;border-radius:14px;padding:12px 14px;background:#0b0812;color:#a994c2}.prompt-preview b{background:#8728dc;color:white;border-radius:11px;padding:8px 12px}
+.panel{border:1px solid #39264f;border-radius:20px;background:linear-gradient(145deg,#171022,#0e0a15);padding:19px;margin:12px 0}.panel h2,.panel h3{margin:0 0 8px}.muted{color:var(--muted)}.field{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #49335f;background:#090711;color:white}.field::placeholder{color:#88789d}textarea.field{resize:vertical;min-height:95px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-stack{display:grid;gap:10px}.list{display:grid;gap:10px;margin-top:14px}.entry{padding:15px;border:1px solid #38264c;border-radius:15px;background:#120d1b}.entry strong{display:block}.entry small{color:#a995bd}.entry p{margin:8px 0;color:#d7cbe4;white-space:pre-wrap;overflow-wrap:anywhere}.entry-actions{display:flex;justify-content:flex-end;margin-top:8px}.empty{padding:24px;text-align:center;border:1px dashed #4b3562;border-radius:16px;color:#a995bd}
+.page-title{font-size:27px;margin:4px 0 5px}.page-intro{color:#b9a9cc;margin:0 0 18px}.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.bottom-nav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:max(10px,var(--safe));width:min(690px,calc(100% - 22px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;border:1px solid #563477;border-radius:23px;background:#0d0918ed;backdrop-filter:blur(20px);box-shadow:0 12px 45px #000b,0 0 24px #6d20aa22}.nav-btn{background:transparent;border:0;border-radius:15px;color:#a99ab9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:8px 3px;font-size:11px}.nav-btn .nav-glyph{font-size:21px;line-height:1.1}.nav-btn.active{color:#d8aaff;background:linear-gradient(180deg,#32164f,#1a1029);box-shadow:inset 0 -2px #b15aff,0 0 15px #8d31dd22}.nav-btn.active .nav-glyph{filter:drop-shadow(0 0 7px #b45aff)}
+.ai-screen{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 35%,#2b1048,#090610 65%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.ai-screen.open{display:flex}.ai-top{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #ffffff18;background:#0b0714b8}.ai-brand{display:flex;align-items:center;gap:10px;font-weight:800}.ai-brand img{width:38px;height:38px;object-fit:contain}.ai-body{width:min(680px,100%);margin:auto;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;text-align:center}.ai-body>img{width:min(210px,52vw);filter:drop-shadow(0 0 26px #a855f777);margin-bottom:16px}.ai-body h1{font-size:30px;margin:0 0 8px}.ai-body p{color:#c8b6dc;line-height:1.55}.coming{padding:14px 17px;border:1px solid #673c8d;background:#1b102a;border-radius:14px;color:#e6d5f7;margin:15px 0;max-width:480px}.ai-bottom{width:min(680px,100%);padding:14px 18px 22px;margin:auto}.ai-status{display:flex;justify-content:center;gap:16px;color:#bba8ce;font-size:12px;margin-top:14px}.dot{display:inline-block;width:8px;height:8px;background:#9c4cff;border-radius:50%;margin-right:5px}
+.modal{position:fixed;inset:0;background:#000b;z-index:60;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(430px,100%);border:1px solid #653b87;background:#140d20;border-radius:20px;padding:20px;box-shadow:0 20px 70px #000}.modal-card h2{margin-top:0}.toast{position:fixed;z-index:80;bottom:105px;left:50%;transform:translateX(-50%);background:#241434;border:1px solid #8953b3;color:white;padding:11px 16px;border-radius:12px;display:none;max-width:90%;text-align:center}.toast.show{display:block}
+@media(max-width:720px){.topbar{height:66px;padding:0 15px}.brand img{width:42px;height:42px}.brand strong{font-size:16px}.brand small{font-size:9px}.top-actions .desktop-only{display:none}main{padding:17px 14px calc(105px + var(--safe))}.hero{padding:23px 19px;border-radius:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:100px;padding:13px;gap:10px}.tile .glyph{width:43px;height:43px;flex-basis:43px;font-size:22px}.tile strong{font-size:14px}.tile small{font-size:11px}.ai-promo{grid-template-columns:105px 1fr;gap:13px;padding:15px}.ai-promo img{max-width:105px}.ai-copy h2{font-size:21px}.ai-copy p{font-size:12px}.form-grid{grid-template-columns:1fr}.section-label{margin-top:20px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.tile{min-height:83px}.ai-promo{grid-template-columns:82px 1fr}.ai-promo img{max-width:82px}.nav-btn{font-size:10px}.nav-btn .nav-glyph{font-size:19px}}
 </style>
 </head>
 <body>
-<header><div class="brand">VEXORA <span>SCHOOL</span></div><span class="tag">Lokale Vorschau</span></header>
+<header class="topbar">
+ <div class="brand"><img src="./assets/vexora-school.svg" alt="Vexora School"><div><strong>VEXORA</strong><small>SCHOOL</small></div></div>
+ <div class="top-actions"><button class="round" id="notificationsBtn" aria-label="Mitteilungen">♧</button><button class="round" id="settingsBtn" aria-label="Einstellungen">⚙</button><button class="avatar" id="profileBtn" aria-label="Profil">D</button></div>
+</header>
 <main>
 <section class="page active" id="home">
-<div class="welcome"><div class="school-brand"><img src="assets/vexora-school.svg" alt="Vexora School Logo"><div><h1>Willkommen bei Vexora School</h1><p class="muted">Dein digitaler Schulbereich – direkt auf deinem Gerät.</p></div></div></div>
-<div class="install-card" id="installCard" hidden><div><strong>Vexora School installieren</strong><small>Für schnellen Zugriff wie bei einer App.</small></div><button id="installApp">Installieren</button></div>
-<div class="cards">
-<button class="card" data-go="timetable"><div class="tile"><span class="icon">📅</span><div><h3>Stundenplan</h3><p>Deine Termine ansehen und eintragen</p></div></div></button>
-<button class="card" data-go="notices"><div class="tile"><span class="icon">📢</span><div><h3>Mitteilungen</h3><p>Lokale Beispiel-Mitteilungen</p></div></div></button>
-<button class="card" data-go="messages"><div class="tile"><span class="icon">💬</span><div><h3>Nachrichten</h3><p>Lokale Notizen ausprobieren</p></div></div></button>
-<button class="card ai-tile" id="openAi"><div class="tile"><span class="icon">✦</span><div><h3>Vexora AI</h3><p>Eigenständiger KI-Bereich</p></div></div></button>
-</div>
-<div class="item"><strong>Deine Daten bleiben lokal</strong><small>Einträge werden in diesem Browser auf diesem Gerät gespeichert. Noch keine Verbindung zur Schule oder zu anderen Geräten.</small></div>
+ <div class="hero"><div class="hero-content"><div class="eyebrow">Dein digitaler Schulbereich</div><h1>Hallo! Schön, dass du da bist.</h1><p>Alles Wichtige für deinen Schulalltag an einem Ort.</p><div class="hero-meta"><span class="pill">● Lokaler Prototyp</span><span class="pill">Vexora School</span></div></div></div>
+ <div class="install" id="installCard" hidden><div class="install-copy"><div class="install-icon">↓</div><div><strong>Vexora School installieren</strong><small>Für schnellen Zugriff wie bei einer App.</small></div></div><button class="btn" id="installApp">Installieren</button></div>
+ <div class="section-label"><h2>Deine Bereiche</h2><span>ALLES AN EINEM ORT</span></div>
+ <div class="grid">
+  <button class="tile" data-go="timetable"><span class="glyph">▦</span><span><strong>Stundenplan</strong><small>Deine Termine</small></span><span class="arrow">›</span></button>
+  <button class="tile" data-go="notices"><span class="glyph">♢</span><span><strong>Mitteilungen</strong><small>Aktuelle News</small></span><span class="arrow">›</span></button>
+  <button class="tile" data-go="messages"><span class="glyph">▤</span><span><strong>Nachrichten</strong><small>Chat & Infos</small></span><span class="arrow">›</span></button>
+  <button class="tile ai" id="openAi"><span class="glyph">⌘</span><span><strong>KI-Assistent</strong><small>Vexora AI Engine</small></span><span class="arrow">›</span></button>
+  <button class="tile" data-go="learning"><span class="glyph">◇</span><span><strong>Lernen</strong><small>Wissen & Aufgaben</small></span><span class="arrow">›</span></button>
+  <button class="tile" data-go="settings"><span class="glyph">⚙</span><span><strong>Einstellungen</strong><small>Daten & mehr</small></span><span class="arrow">›</span></button>
+ </div>
+ <div class="ai-promo"><img src="./assets/vexora-ai-engine.svg" alt="Vexora AI Engine Symbol"><div class="ai-copy"><h2>Vexora AI <span class="pill">In Entwicklung</span></h2><p>Dein zukünftiger KI-Assistent für Schule, Lernen und mehr.</p><button class="btn" id="openAiPromo">KI-Bereich öffnen&nbsp; →</button></div></div>
+ <div class="section-label"><h2>Gut zu wissen</h2><span>PROJEKTSTATUS</span></div>
+ <div class="panel"><strong>Deine Testdaten bleiben auf diesem Gerät.</strong><p class="muted">Diese Vorschau nutzt lokale Speicherung. Es gibt noch keine echten Schul-Accounts oder geräteübergreifende Synchronisierung.</p></div>
 </section>
-<section class="page" id="timetable">
-<div class="section-head"><h1>Stundenplan</h1></div><p class="muted">Trage hier Test-Termine ein. Sie werden nur auf diesem Gerät gespeichert.</p>
-<form id="timetableForm"><input class="field" id="subject" placeholder="Fach oder Termin" required maxlength="70"><div class="row"><input class="field" id="day" placeholder="Tag (z. B. Montag)" required maxlength="25"><input class="field" id="time" placeholder="Uhrzeit (z. B. 08:00)" required maxlength="20"></div><button type="submit">+ Termin speichern</button></form><div id="timetableList"></div>
-</section>
-<section class="page" id="notices">
-<div class="section-head"><h1>Mitteilungen</h1></div><p class="muted">Lokale Mitteilungen zum Ausprobieren. Noch keine echten Schulnachrichten.</p>
-<form id="noticeForm"><input class="field" id="noticeTitle" placeholder="Titel der Mitteilung" required maxlength="80"><textarea class="field" id="noticeBody" placeholder="Nachricht schreiben..." rows="3" required maxlength="500"></textarea><button type="submit">Mitteilung hinzufügen</button></form><div id="noticeList"></div>
-</section>
-<section class="page" id="messages">
-<div class="section-head"><h1>Nachrichten</h1></div><p class="muted">Dies ist ein privater lokaler Entwurfsbereich – niemand sonst kann diese Nachrichten sehen.</p>
-<form id="messageForm"><textarea class="field" id="messageText" placeholder="Schreibe eine Notiz..." rows="3" required maxlength="500"></textarea><button type="submit">Notiz speichern</button></form><div id="messageList"></div>
-</section>
-<section class="page" id="settings">
-<div class="section-head"><h1>Daten & Einstellungen</h1></div><div class="item"><strong>Datensicherung</strong><p>Exportiere deine lokalen Testdaten als Datei oder importiere eine zuvor gespeicherte Sicherung.</p><div class="row"><button id="exportData">Daten exportieren</button><button class="secondary" id="importButton">Daten importieren</button></div><input id="importFile" type="file" accept="application/json,.json" hidden></div>
-<div class="item"><strong>Lokale Daten löschen</strong><p>Entfernt nur die Testdaten aus diesem Browser.</p><button class="secondary" id="clearData">Alle lokalen Testdaten löschen</button></div>
-<div class="item"><strong>Projektstatus</strong><small>Prototyp ohne Schul-Login, Cloud-Synchronisierung, echte KI oder Geräteverwaltung.</small></div>
-</section>
-<footer>Vexora School · Entwicklungsprototyp</footer>
+<section class="page" id="timetable"><div class="page-head"><div><h1 class="page-title">Stundenplan</h1><p class="page-intro">Deine Termine und Unterrichtseinheiten.</p></div></div><div class="panel"><form id="timetableForm" class="form-stack"><input class="field" id="subject" placeholder="Fach oder Termin" maxlength="70" required><div class="form-grid"><input class="field" id="day" placeholder="Wochentag" maxlength="25" required><input class="field" id="time" placeholder="Uhrzeit, z. B. 08:00" maxlength="20" required></div><button class="btn" type="submit">＋ Termin hinzufügen</button></form></div><div class="list" id="timetableList"></div></section>
+<section class="page" id="notices"><h1 class="page-title">Mitteilungen</h1><p class="page-intro">Wichtige Informationen und Neuigkeiten.</p><div class="panel"><form id="noticeForm" class="form-stack"><input class="field" id="noticeTitle" placeholder="Titel der Mitteilung" maxlength="80" required><textarea class="field" id="noticeBody" placeholder="Mitteilung schreiben ..." maxlength="500" required></textarea><button class="btn" type="submit">Mitteilung lokal speichern</button></form></div><div class="list" id="noticeList"></div></section>
+<section class="page" id="messages"><h1 class="page-title">Nachrichten</h1><p class="page-intro">Lokaler persönlicher Entwurfsbereich – noch kein Chat mit anderen Personen.</p><div class="panel"><form id="messageForm" class="form-stack"><textarea class="field" id="messageText" placeholder="Schreibe eine Notiz ..." maxlength="500" required></textarea><button class="btn" type="submit">Notiz speichern</button></form></div><div class="list" id="messageList"></div></section>
+<section class="page" id="learning"><h1 class="page-title">Lernen</h1><p class="page-intro">Ein Platzhalter für Lernmaterialien und Aufgaben.</p><div class="panel"><h3>Dein Lernbereich kommt Schritt für Schritt.</h3><p class="muted">Hier können später Unterrichtsmaterialien, Aufgaben und Lernfortschritte ergänzt werden.</p></div></section>
+<section class="page" id="settings"><h1 class="page-title">Einstellungen</h1><p class="page-intro">Deine lokale App und Datensicherung.</p><div class="panel"><h3>Datensicherung</h3><p class="muted">Exportiere deine Testdaten als Datei oder importiere eine Sicherung.</p><div class="form-grid"><button class="btn" id="exportData">Daten exportieren</button><button class="btn secondary" id="importButton">Daten importieren</button></div><input id="importFile" type="file" accept="application/json,.json" hidden></div><div class="panel"><h3>Lokale Daten löschen</h3><p class="muted">Entfernt nur deine Testdaten aus diesem Browser.</p><button class="btn secondary" id="clearData">Testdaten löschen</button></div><div class="panel"><h3>Über Vexora School</h3><p class="muted">Entwicklungsprototyp · Offline-fähige PWA-Grundlage · Noch keine Schul-Cloud.</p></div></section>
 </main>
 <nav class="bottom-nav" aria-label="Hauptnavigation">
-<button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>Start</button>
-<button class="nav-btn" data-page="timetable"><span class="nav-icon">▦</span>Plan</button>
-<button class="nav-btn" data-page="notices"><span class="nav-icon">◉</span>News</button>
-<button class="nav-btn" data-page="messages"><span class="nav-icon">✉</span>Chat</button>
-<button class="nav-btn" id="navAi"><span class="nav-icon">✦</span>KI</button>
+ <button class="nav-btn active" data-page="home"><span class="nav-glyph">⌂</span>Startseite</button>
+ <button class="nav-btn" data-page="timetable"><span class="nav-glyph">▦</span>Plan</button>
+ <button class="nav-btn" data-page="notices"><span class="nav-glyph">♢</span>News</button>
+ <button class="nav-btn" data-page="messages"><span class="nav-glyph">▤</span>Chat</button>
+ <button class="nav-btn" id="navAi"><span class="nav-glyph">⌘</span>KI</button>
 </nav>
 <div class="ai-screen" id="aiScreen" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
-<div class="ai-header"><strong class="ai-brand" id="aiTitle"><img src="assets/vexora-ai-engine.svg" alt=""> Vexora AI</strong><button class="secondary" id="closeAi" aria-label="KI schließen">Schließen ×</button></div>
-<div class="ai-content"><img class="ai-symbol" src="assets/vexora-ai-engine.svg" alt="Vexora AI Engine Symbol"><h1>Vexora AI kommt bald.</h1><p class="muted">Vexora AI befindet sich noch in Entwicklung. Wir bereiten diesen Bereich vor.</p><div class="notice">Die KI ist noch nicht verbunden. Es werden keine Eingaben übertragen und es entstehen keine KI-Kosten.</div><button id="aiBack">Zurück zu Vexora School</button></div>
+ <div class="ai-top"><div class="ai-brand"><img src="./assets/vexora-ai-engine.svg" alt=""><span id="aiTitle">Vexora AI</span></div><button class="round" id="closeAi" aria-label="KI schließen">×</button></div>
+ <div class="ai-body"><img src="./assets/vexora-ai-engine.svg" alt="Vexora AI Engine"><div class="eyebrow">VEXORA INTELLIGENCE</div><h1>Deine KI. Dein Schulalltag.</h1><p>Ein eigener Bereich für Fragen, Lernen und Unterstützung.</p><div class="coming">Vexora AI befindet sich noch in Entwicklung – kommt bald.</div></div>
+ <div class="ai-bottom"><div class="field" style="opacity:.65">Die KI ist noch nicht verbunden.</div><div class="ai-status"><span><i class="dot"></i>Engine in Entwicklung</span><span>Privater Prototyp</span></div></div>
 </div>
+<div class="modal" id="profileModal"><div class="modal-card"><div class="page-head"><h2>Profil</h2><button class="round" id="closeProfile">×</button></div><p class="muted">Dies ist eine lokale Vorschau ohne angemeldetes Schulkonto.</p><button class="btn secondary" id="profileToSettings">Einstellungen öffnen</button></div></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-const KEY='vexora-school-local-v1';
-const emptyData={timetable:[],notices:[],messages:[]};
-let data=loadData();
-function loadData(){try{return {...emptyData,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return {...emptyData}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('aiScreen').classList.remove('open');window.scrollTo(0,0)}
+const KEY='vexora-school-local-v2';
+const blank={timetable:[],notices:[],messages:[]};
+let data=readData();
+const $=id=>document.getElementById(id);
+function readData(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return{timetable:Array.isArray(d.timetable)?d.timetable:[],notices:Array.isArray(d.notices)?d.notices:[],messages:Array.isArray(d.messages)?d.messages:[]}}catch{return structuredClone(blank)}}
+function notify(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('show'),2400)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));render();notify('Auf diesem Gerät gespeichert.')}catch{notify('Speichern nicht möglich – eventuell ist der Gerätespeicher voll.')}}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('aiScreen').classList.remove('open');$('profileModal').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-const ai=document.getElementById('aiScreen');
-function openAi(){ai.classList.add('open')}
-function closeAi(){ai.classList.remove('open')}
-document.getElementById('openAi').addEventListener('click',openAi);
-document.getElementById('navAi').addEventListener('click',openAi);
-document.getElementById('closeAi').addEventListener('click',closeAi);
-document.getElementById('aiBack').addEventListener('click',closeAi);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAi()});
-document.getElementById('timetableForm').addEventListener('submit',e=>{e.preventDefault();data.timetable.push({subject:subject.value.trim(),day:day.value.trim(),time:time.value.trim()});e.target.reset();save()});
-document.getElementById('noticeForm').addEventListener('submit',e=>{e.preventDefault();data.notices.unshift({title:noticeTitle.value.trim(),body:noticeBody.value.trim(),date:new Date().toLocaleDateString('de-DE')});e.target.reset();save()});
-document.getElementById('messageForm').addEventListener('submit',e=>{e.preventDefault();data.messages.unshift({body:messageText.value.trim(),date:new Date().toLocaleString('de-DE')});e.target.reset();save()});
+function openAi(){$('aiScreen').classList.add('open')}
+function closeAi(){$('aiScreen').classList.remove('open')}
+$('openAi').addEventListener('click',openAi);$('openAiPromo').addEventListener('click',openAi);$('navAi').addEventListener('click',openAi);$('closeAi').addEventListener('click',closeAi);
+$('settingsBtn').addEventListener('click',()=>showPage('settings'));$('notificationsBtn').addEventListener('click',()=>showPage('notices'));
+$('profileBtn').addEventListener('click',()=>$('profileModal').classList.add('open'));$('closeProfile').addEventListener('click',()=>$('profileModal').classList.remove('open'));$('profileToSettings').addEventListener('click',()=>showPage('settings'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAi();$('profileModal').classList.remove('open')}});
+$('timetableForm').addEventListener('submit',e=>{e.preventDefault();data.timetable.push({subject:$('subject').value.trim(),day:$('day').value.trim(),time:$('time').value.trim()});e.target.reset();save()});
+$('noticeForm').addEventListener('submit',e=>{e.preventDefault();data.notices.unshift({title:$('noticeTitle').value.trim(),body:$('noticeBody').value.trim(),date:new Date().toLocaleDateString('de-DE')});e.target.reset();save()});
+$('messageForm').addEventListener('submit',e=>{e.preventDefault();data.messages.unshift({body:$('messageText').value.trim(),date:new Date().toLocaleString('de-DE')});e.target.reset();save()});
 function render(){
-timetableList.innerHTML=data.timetable.length?data.timetable.map((x,i)=>'<div class="item"><strong>'+escapeHtml(x.subject)+'</strong><small>'+escapeHtml(x.day)+' · '+escapeHtml(x.time)+'</small> <button class="secondary" data-remove="timetable" data-index="'+i+'">Löschen</button></div>').join():'<div class="empty">Noch keine Termine eingetragen.</div>';
-noticeList.innerHTML=data.notices.length?data.notices.map((x,i)=>'<div class="item"><strong>'+escapeHtml(x.title)+'</strong><small>'+escapeHtml(x.date)+'</small><p>'+escapeHtml(x.body)+'</p><button class="secondary" data-remove="notices" data-index="'+i+'">Löschen</button></div>').join():'<div class="empty">Noch keine Mitteilungen vorhanden.</div>';
-messageList.innerHTML=data.messages.length?data.messages.map((x,i)=>'<div class="item"><small>'+escapeHtml(x.date)+'</small><p>'+escapeHtml(x.body)+'</p><button class="secondary" data-remove="messages" data-index="'+i+'">Löschen</button></div>').join():'<div class="empty">Noch keine Notizen gespeichert.</div>';
+ const configs=[['timetable','timetableList',x=>'<strong>'+esc(x.subject)+'</strong><small>'+esc(x.day)+' · '+esc(x.time)+'</small>'],['notices','noticeList',x=>'<strong>'+esc(x.title)+'</strong><small>'+esc(x.date)+'</small><p>'+esc(x.body)+'</p>'],['messages','messageList',x=>'<small>'+esc(x.date)+'</small><p>'+esc(x.body)+'</p>']];
+ for(const [type,target,markup] of configs){const list=$(target);list.innerHTML=data[type].length?data[type].map((x,i)=>'<article class="entry">'+markup(x)+'<div class="entry-actions"><button class="btn secondary" data-remove="'+type+'" data-index="'+i+'">Löschen</button></div></article>').join(''):'<div class="empty">Hier ist noch nichts gespeichert.</div>'}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;const type=b.dataset.remove;data[type].splice(Number(b.dataset.index),1);save()});
-document.getElementById('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='vexora-school-sicherung.json';a.click();URL.revokeObjectURL(url)});
-document.getElementById('importButton').addEventListener('click',()=>importFile.click());
-document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||!Array.isArray(parsed.timetable)||!Array.isArray(parsed.notices)||!Array.isArray(parsed.messages))throw Error('Ungültige Datei');data=parsed;save();alert('Daten wurden auf diesem Gerät importiert.')}catch{alert('Import fehlgeschlagen: Die Datei ist keine gültige Vexora-School-Sicherung.')}e.target.value=''});
-document.getElementById('clearData').addEventListener('click',()=>{if(confirm('Möchtest du wirklich alle lokalen Testdaten löschen?')){data={...emptyData};save();alert('Lokale Testdaten wurden gelöscht.')}});
+$('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='vexora-school-sicherung.json';a.click();URL.revokeObjectURL(url);notify('Sicherung wurde erstellt.')});
+$('importButton').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!d||!Array.isArray(d.timetable)||!Array.isArray(d.notices)||!Array.isArray(d.messages))throw Error();data=d;localStorage.setItem(KEY,JSON.stringify(data));render();notify('Sicherung importiert.')}catch{notify('Diese Sicherungsdatei ist ungültig.')}e.target.value=''});
+$('clearData').addEventListener('click',()=>{if(confirm('Alle lokalen Testdaten auf diesem Gerät löschen?')){data={timetable:[],notices:[],messages:[]};localStorage.removeItem(KEY);render();notify('Lokale Testdaten gelöscht.')}});
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installCard').hidden=false});
+$('installApp').addEventListener('click',async()=>{if(!installPrompt){notify('Öffne das Browser-Menü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installCard').hidden=true});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 render();
 </script>
 </body></html>
