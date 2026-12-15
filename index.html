@@ -87,16 +87,7 @@ function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
 
-// Die Regeln gehören ausschließlich zum Vexora-School-Client.
-// Eine eigenständige Vexora-AI-App verwendet später ein eigenes Profil
-// (z. B. "general-assistant") und übernimmt diese Schulregeln nicht.
-const VEXORA_ENGINE_CONFIG = Object.freeze({
- client: 'vexora-school',
- engine: 'vexora-ai-engine',
- policyProfile: 'school-learning',
- transport: 'local-prototype',
- endpoint: null
-});
+// Vexora School verwendet ein eigenes Lernprofil der gemeinsamen Engine.
 const tutorChat=$('tutorChat');
 function tutorSay(text,kind){const n=document.createElement('div');n.className='tutor-msg '+(kind||'');n.textContent=text;tutorChat.appendChild(n);tutorChat.scrollTop=tutorChat.scrollHeight}
 // Vexora AI Engine v0.1 – vollständig lokal, ohne externe KI-Dienste.
