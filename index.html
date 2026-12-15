@@ -65,13 +65,13 @@ main{width:min(1120px,100%);margin:auto;padding:25px 20px calc(110px + var(--saf
 <div class="ai-screen" id="aiScreen" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
  <div class="ai-top"><div class="ai-brand"><img src="./assets/vexora-ai-engine.svg" alt=""><span id="aiTitle">Vexora AI</span></div><button class="round" id="closeAi" aria-label="KI schließen">×</button></div>
  <div class="ai-body">
- <div class="ai-welcome"><img src="./assets/vexora-ai-engine.svg" alt="Vexora AI Engine"><div class="eyebrow">VEXORA LEARNING ENGINE</div><h1>Ich helfe dir, es selbst zu verstehen.</h1><p class="muted">Erklärungen und Hinweise statt fertiger Lösungen.</p><p class="muted">Keine fertigen Hausaufgaben · Schritt für Schritt · Du denkst selbst mit</p></div>
+ <div class="ai-welcome"><img src="./assets/vexora-ai-engine.svg" alt="Vexora AI Engine"><div class="eyebrow">VEXORA SCHOOL · LERNMODUS</div><h1>Ich helfe dir, es selbst zu verstehen.</h1><p class="muted">Schulischer Lernmodus der Vexora AI Engine – mit den Lernregeln von Vexora School.</p><p class="muted">Keine fertigen Hausaufgaben · Schritt für Schritt · Du denkst selbst mit</p></div>
  <div class="tutor-chat" id="tutorChat" aria-live="polite"><div class="tutor-msg">Hallo! Wähle ein Fach, beschreibe deine Frage und sag mir, was du schon verstanden hast. Ich gebe dir einen Lernhinweis – die Lösung erarbeitest du selbst.</div></div>
  <form id="tutorForm" class="tutor-compose">
  <select class="field" id="tutorSubject"><option value="auto">Fach erkennen</option><option value="math">Mathematik</option><option value="medical">Medizin & Gesundheit</option><option value="biology">Biologie</option><option value="physics">Physik</option><option value="chemistry">Chemie</option><option value="language">Deutsch / Englisch</option><option value="history">Geschichte</option><option value="other">Anderes Thema</option></select>
  <textarea class="field" id="tutorQuestion" maxlength="700" placeholder="Was möchtest du verstehen?" required></textarea>
- <button class="btn" type="submit">Lernhinweis holen →</button><div class="tutor-note">Lokaler Lern-Prototyp · Deine Eingabe wird nicht an einen Server gesendet.</div></form></div>
- <div class="ai-bottom"><div class="ai-status"><span><i class="dot"></i>Lokaler Lern-Prototyp</span><span>Keine Cloud-Verbindung</span></div></div>
+ <button class="btn" type="submit">Lernhinweis holen →</button><div class="tutor-note">Schul-Profil aktiv · Lokal getestet · Keine Serververbindung</div></form></div>
+ <div class="ai-bottom"><div class="ai-status"><span><i class="dot"></i>Vexora School-Profil</span><span>Engine lokal · keine Cloud</span></div></div>
 </div>
 <div class="modal" id="profileModal"><div class="modal-card"><div class="page-head"><h2>Profil</h2><button class="round" id="closeProfile">×</button></div><p class="muted">Dies ist eine lokale Vorschau ohne angemeldetes Schulkonto.</p><button class="btn secondary" id="profileToSettings">Einstellungen öffnen</button></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -88,9 +88,23 @@ function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
 
+// Die Regeln gehören ausschließlich zum Vexora-School-Client.
+// Eine eigenständige Vexora-AI-App verwendet später ein eigenes Profil
+// (z. B. "general-assistant") und übernimmt diese Schulregeln nicht.
+const VEXORA_ENGINE_CONFIG = Object.freeze({
+ client: 'vexora-school',
+ engine: 'vexora-ai-engine',
+ policyProfile: 'school-learning',
+ transport: 'local-prototype',
+ endpoint: null
+});
 const tutorChat=$('tutorChat');
 function tutorSay(text,kind){const n=document.createElement('div');n.className='tutor-msg '+(kind||'');n.textContent=text;tutorChat.appendChild(n);tutorChat.scrollTop=tutorChat.scrollHeight}
 function tutorHelp(q,choice){
+ // School-only policy: Lernhinweise statt fertiger Aufgabenlösungen.
+ if(VEXORA_ENGINE_CONFIG.policyProfile !== 'school-learning'){
+  return 'Das aktive KI-Profil ist für Vexora School nicht korrekt eingerichtet.';
+ }
  const s=q.toLowerCase();let k=choice;
  if(k==='auto'){if(/mathe|gleichung|bruch|prozent|geometr|rechnung/.test(s))k='math';else if(/medizin|gesundheit|körper|puls|fieber|blutdruck|symptom|organ/.test(s))k='medical';else if(/bio|dna|zelle|pflanze|tier|fotosynthese/.test(s))k='biology';else if(/physik|kraft|energie|strom|geschwindigkeit/.test(s))k='physics';else if(/chemie|atom|molekül|reaktion/.test(s))k='chemistry';else if(/deutsch|englisch|grammatik|satzbau|vokabel/.test(s))k='language';else if(/geschichte|mittelalter|röm|histor/.test(s))k='history';else k='other'}
  if(k==='medical')return 'Medizin-Grundlagen: Ich kann Fachbegriffe und allgemeine Körpervorgänge erklären, aber keine Diagnose stellen und keine Behandlung festlegen. Bei persönlichen Beschwerden wende dich bitte an eine erwachsene Vertrauensperson und medizinisches Fachpersonal.\n\nWas möchtest du verstehen: ein Organ, einen Körpervorgang oder einen Begriff?';
@@ -102,7 +116,28 @@ function tutorHelp(q,choice){
  if(k==='history')return 'Geschichte: Wir betrachten Ausgangslage, Ursachen, wichtige Ereignisse und Folgen. Welches Ereignis oder welche Epoche meinst du? Was weißt du bereits darüber?';
  return 'Lass uns das Thema in kleine Teile zerlegen. Ich kann Begriffe erklären, Beispiele zum Verständnis geben und dir Fragen stellen. Ich erstelle keine fertigen Abgaben und löse keine Aufgaben für dich. Zu welchem Fach gehört deine Frage und was daran ist unklar?';
 }
-$('tutorForm').addEventListener('submit',e=>{e.preventDefault();const q=$('tutorQuestion').value.trim();if(!q)return;tutorSay(q,'user');tutorSay(tutorHelp(q,$('tutorSubject').value));$('tutorQuestion').value='';});
+async function runVexoraEngine(input){
+ // Aktueller Fallback läuft lokal. Später wird hier ein geschützter
+ // Server-Endpunkt der gemeinsamen Engine angesprochen – niemals mit
+ // einem geheimen API-Schlüssel direkt aus dem Browser.
+ if(VEXORA_ENGINE_CONFIG.transport === 'local-prototype'){
+  return tutorHelp(input.question,input.subject);
+ }
+ throw new Error('Kein sicherer Engine-Endpunkt eingerichtet.');
+}
+$('tutorForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const q=$('tutorQuestion').value.trim();if(!q)return;
+ tutorSay(q,'user');
+ const submit=e.submitter;
+ if(submit)submit.disabled=true;
+ try{
+  const answer=await runVexoraEngine({question:q,subject:$('tutorSubject').value,profile:VEXORA_ENGINE_CONFIG.policyProfile});
+  tutorSay(answer);
+ }catch{tutorSay('Die KI-Engine ist gerade nicht verbunden. Der lokale Lernmodus bleibt verfügbar.');}
+ $('tutorQuestion').value='';
+ if(submit)submit.disabled=false;
+});
 
 function openAi(){$('aiScreen').classList.add('open')}
 function closeAi(){$('aiScreen').classList.remove('open')}
